@@ -2,9 +2,17 @@
 
 This repository contains the experiments for Section 4. It includes all input arrays, the algorithms and independent implementations, measurements for each matrix, the figure and table sources, and the Lean 4 programs and local LEAP verification records.
 
-Read [the numerical report](NUMERICAL_REVIEW.md) for the comparisons, [the MGS column comparisons](MECHANISM.md) for the effect of the projection coefficients and [the verification report](VERIFICATION_STATUS.md) for the scope of each check. The dependency graphs show [how the definitions and proofs fit together](MANUSCRIPT_DAG.md) and [which results each experiment uses](NUMERICAL_DAG.md).
+## How the proofs and experiments fit together
 
-[Download the five dependency diagrams as a PDF](Dependencies.pdf).
+The arrows in this directed acyclic graph (DAG) point from each prerequisite to the result or calculation that uses it.
+
+![Dependency graph from Algorithm 1 through the stability bounds to the three comparisons in Section 4](figures/dependencies.png)
+
+[Overview source](figures/dependencies.mmd) · [Five detailed diagrams (PDF)](Dependencies.pdf)
+
+The detailed diagrams cover [notation, proofs and the induction](MANUSCRIPT_DAG.md) and [the numerical experiments](NUMERICAL_DAG.md).
+
+See [the numerical results](NUMERICAL_REVIEW.md), [the effect of the projection coefficients](MECHANISM.md) and [the verification report](VERIFICATION_STATUS.md).
 
 ## Reproduce the figures and table
 
@@ -21,6 +29,8 @@ The default command verifies `SHA256SUMS`, rebuilds the summaries from individua
 - `build/results/table_rows.tex` and `build/results/table.csv`
 - `build/results/comparison.csv`, `primary.csv`, `distribution.csv`, `streams.csv`, `regions.csv` and `lauchli.csv` in the same results directory
 
+Run `python figures/draw_dependencies.py` to regenerate the overview in `build/figures/dependencies.png`.
+
 This command uses archived measurements. To perform every factorization and recalculate the errors and figures from the stored inputs, use a new output directory.
 
 ```sh
@@ -33,7 +43,7 @@ Allow several hours for the full calculation. The most expensive part is resolvi
 
 | Command | Purpose |
 |---|---|
-| `python tests/dependencies.py` | Check the five graphs for cycles, missing nodes and required dependencies. |
+| `python tests/dependencies.py` | Check the overview and five detailed graphs for cycles, missing nodes and required dependencies. |
 | `python run.py check` | File checksums, local proof record hashes, printed values, randomized and special cases. No TeX or Lean required. |
 | `python run.py verify` | Recompute numerical tests, including bit comparisons of all factorizations, MPFR checks, direct high-precision singular values and pairing checks. |
 | `python run.py regenerate` | Regenerate the base arrays and auxiliary controls from their seeds and check exact equality. This is a library reproducibility test. |

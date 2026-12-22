@@ -34,7 +34,7 @@ flowchart TD
 
 **Section 4.1.** For each of 27 targets we use 200 random matrices and one Läuchli matrix. The same 200 pairs of orthonormal factors are used across targets. The median loss of orthogonality is smaller for GSXO than MGS at all 27 targets. MGS has the smaller median relative residual at 26. The first-row explanation uses the computed factors at the eleven largest Läuchli targets.
 
-**Section 4.3.** The threshold $\kappa_*=(10\sqrt n\,\eta)^{-1}$ comes from (6). Of 6,010 matrices, 4,808 satisfy (6). For orthogonality we divide by $(5/2)\sqrt j\,\eta\kappa(A_j)$ before maximizing over $j$ and the matrices in a row. Table 1 uses the full $n$ in $\eta,\beta$. The 1,202 remaining matrices are reported separately.
+**Section 4.3.** The threshold $`\kappa_*=(10\sqrt n\,\eta)^{-1}`$ comes from (6). Of 6,010 matrices, 4,808 satisfy (6). For orthogonality we divide by $`(5/2)\sqrt j\,\eta\kappa(A_j)`$ before maximizing over $j$ and the matrices in a row. Table 1 uses the full $n$ in $\eta,\beta$. The 1,202 remaining matrices are reported separately.
 
 [Inputs and seeds](README.md) · [Measurements](NUMERICAL_REVIEW.md) · [Numerical and formal checks](VERIFICATION_STATUS.md)
 
@@ -65,9 +65,9 @@ flowchart TD
   Compare --> Obs
 ```
 
-**Exact arithmetic.** In the original order $w_j=u_j$. After reversal the last vector has norm $(\sum_{i=0}^{n-1}\rho^{2i})^{-1/2}$. The parameter $\rho$ here specifies the superdiagonal. Lemma 3.2 uses the same letter locally for a computed norm.
+**Exact arithmetic.** In the original order $`w_j=u_j`$. After reversal the last vector has norm $`(\sum_{i=0}^{n-1}\rho^{2i})^{-1/2}`$. The parameter $\rho$ here specifies the superdiagonal. Lemma 3.2 uses the same letter locally for a computed norm.
 
-**Computed quantities.** With $G=Q_k^TQ_k$, $G_L$ strictly lower triangular and $B=I+G_L-G$, we have $-\rho Be_k=\rho(G-I)e_k$. The last entry is $\rho(\|q_k\|_2^2-1)$. The comparison after normalization uses only the $j-2$ common predecessors. The observed factor of two for columns 24 through 32 concerns the original order at $n=32$.
+**Computed quantities.** With $`G=Q_k^TQ_k`$, $`G_L`$ strictly lower triangular and $`B=I+G_L-G`$, we have $`-\rho Be_k=\rho(G-I)e_k`$. The last entry is $`\rho(\lVert q_k\rVert_2^2-1)`$. The comparison after normalization uses only the $j-2$ common predecessors. The observed factor of two for columns 24 through 32 concerns the original order at $n=32$.
 
 **Paired comparisons.** All 8,192 primary matrices satisfy (6) in both orders. The 128 additional matrices with $n=64$ lie outside (6). At $n=32$, reversal raises the median loss for GSXO close to that of MGS. The MGS median stays near $10^{-6}$. The [fixed-basis experiment](MECHANISM.md) separates the choice of coefficients from the order of subtraction.
 

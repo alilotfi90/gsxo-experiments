@@ -43,12 +43,15 @@ def graph(block):
 
 def main():
     blocks = []
-    for filename in ("MANUSCRIPT_DAG.md", "NUMERICAL_DAG.md"):
+    for filename in ("MANUSCRIPT_DAG.md", "NUMERICAL_DAG.md", "README.md"):
         text = (ROOT/filename).read_text(encoding="utf8")
+        if filename == "README.md" and not re.search(r"!\[[^\]]+\]\(figures/dependencies\.png\)", text):
+            raise ValueError("The README must display the dependency graph")
         blocks.extend(re.findall(r"\x60{3}mermaid\n(.+?)\n\x60{3}", text, re.S))
-        for target in re.findall(r"\]\(([^)]+\.md)\)", text):
+        for target in re.findall(r"\]\(([^)]+\.(?:md|pdf|mmd|png))\)", text):
             if not (ROOT/target).is_file():
                 raise ValueError(target)
+    blocks.append((ROOT/"figures/dependencies.mmd").read_text(encoding="utf8"))
     requirements = [
         {"Loc": {"FP", "Nu", "Eta", "Alg"}, "Hyp": {"K", "Eta"}, "Rep": {"Err", "Beta"}},
         {"P36": {"L31", "L32", "L33", "L34", "L35"},
@@ -61,10 +64,16 @@ def main():
          "Outside": {"Region", "Loss"}, "Decay": {"Rows", "QR"}},
         {"Fig": {"Pair", "Spectrum", "Ratios"}, "Compare": {"Id", "Runs"},
          "Diff": {"Fixed", "Solve"}, "Obs": {"Rev", "Compare", "Diff", "Ratios"}},
+        {"Local": {"Alg"}, "Ind": {"Local"}, "Bounds": {"Ind"},
+         "Factors": {"Alg", "Inputs", "Other"}, "Errors": {"Factors"},
+         "Compare": {"Bounds", "Errors"}, "Order": {"Errors"},
+         "Sweep": {"Compare"}, "Ratios": {"Compare"}},
     ]
     exclusions = [{}, {"One": {"T21", "T22"}, "P39": {"T21", "T22", "C24", "C23"}},
                   {"Pos": {"Norm", "Cross", "New"}}, {"Outside": {"Divide", "Table"}},
-                  {"Exact": {"Runs"}}]
+                  {"Exact": {"Runs"}},
+                  {"Bounds": {"Errors", "Inputs", "Other"}, "Order": {"Bounds"},
+                   "Errors": {"Bounds", "Local", "Ind"}}]
     for i, (block, needed, excluded) in enumerate(zip(blocks, requirements, exclusions, strict=True), 1):
         ancestors, edges = graph(block)
         for target, names in needed.items():

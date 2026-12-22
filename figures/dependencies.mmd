@@ -1,0 +1,13 @@
+flowchart TD
+  Alg["GSXO<br/>Algorithm 1"] --> Local["One iteration<br/>Proposition 3.6"]
+  Local --> Ind["Completion and column bounds<br/>Proposition 3.9"]
+  Ind --> Bounds["Orthogonality and representativity<br/>Theorems 2.1 and 2.2"]
+  Alg --> Factors["Computed QR factorizations"]
+  Other["CGS and MGS"] --> Factors
+  Inputs["Test matrices"] --> Factors
+  Factors --> Errors["Measured errors<br/>Orthogonality and representativity"]
+  Bounds --> Compare["Comparison with the bounds"]
+  Errors --> Compare
+  Compare --> Sweep["Varying the condition number<br/>Section 4.1 · Figure 1"]
+  Compare --> Ratios["Error divided by bound<br/>Section 4.3 · Table 1"]
+  Errors --> Order["Reversing the columns<br/>Section 4.2 · Figure 2"]

@@ -27,13 +27,13 @@ flowchart TD
 
 | First use | Meaning and role |
 |---|---|
-| Section 1 | At iteration $j$, $k=j-1$ and $Q_k$ contains the preceding columns. The projector $P_k$ explains why we solve the normal equations. |
-| Algorithm 1 | Line 3 forms $s$ and $X$. Line 4 computes $L,y,r$. Line 5 computes $v,w$. Only line 6 divides by $r_{jj}$ for $j\ge 2$. |
-| Section 2 | $A_j,Q_j$ denote the first $j$ columns. The same $m,n$ enter $\eta,\beta$ at every iteration. Equation (8) defines $\delta a_j$ with $\Delta A=QR-A$. |
-| Equations (15)–(17) | $K_j=\inf_{D_j}\kappa(A_jD_j)$ over positive diagonal $D_j$. The inequality $K_i\le K_j$ for $i\le j$ permits the induction. The input remains $A$. |
+| Section 1 | At iteration $j$, $k=j-1$ and $`Q_k`$ contains the preceding columns. The projector $`P_k`$ explains why we solve the normal equations. |
+| Algorithm 1 | Line 3 forms $s$ and $X$. Line 4 computes $L,y,r$. Line 5 computes $v,w$. Only line 6 divides by $`r_{jj}`$ for $j\ge 2$. |
+| Section 2 | $`A_j,Q_j`$ denote the first $j$ columns. The same $m,n$ enter $\eta,\beta$ at every iteration. Equation (8) defines $`\delta a_j`$ with $\Delta A=QR-A$. |
+| Equations (15)–(17) | $`K_j=\inf_{D_j}\kappa(A_jD_j)`$ over positive diagonal $`D_j`$. The inequality $`K_i\le K_j`$ for $i\le j$ permits the induction. The input remains $A$. |
 | Section 3.1 | $\nu$ bounds the error in the squared norm of a computed column. The superscripts on $\delta w^{(1)}$ and $\delta w^{(2)}$ distinguish subtraction and division. |
-| Section 3.2 | Lemma 3.4 defines $G,h,c,\chi$ for a general $Q$. We then set $Q=Q_k$ and use (34). The inequality $\epsilon<\sigma^2$ makes the denominator of $c$ positive before the estimates involving $\zeta,b$ in (35). |
-| Section 3.5 | In Remark 3.10 the analysis of $A_j$ uses $\eta_j,\beta_j$ in place of $\eta,\beta$. It requires the same order of arithmetic operations. |
+| Section 3.2 | Lemma 3.4 defines $G,h,c,\chi$ for a general $Q$. We then set $`Q=Q_k`$ and use (34). The inequality $`\epsilon \lt \sigma^2`$ makes the denominator of $c$ positive before the estimates involving $\zeta,b$ in (35). |
+| Section 3.5 | In Remark 3.10 the analysis of $`A_j`$ uses $`\eta_j,\beta_j`$ in place of $\eta,\beta$. It requires the same order of arithmetic operations. |
 
 ## 2. How the results fit together
 
@@ -103,6 +103,6 @@ flowchart TD
   Full --> Done["3.9 (iv) for j"]
 ```
 
-The matrix $F$ satisfies $A_j-F-we_j^T=Q_k[R_k,r]$. Its last column is $a_j-Q_kr-w$. This is why the proof can use the first bound in (38) before computing $q_j$. The second bound in (38) enters the estimate for the inner products after division by $\|w\|_2$.
+The matrix $F$ satisfies $`A_j-F-we_j^T=Q_k[R_k,r]`$. Its last column is $`a_j-Q_kr-w`$. This is why the proof can use the first bound in (38) before computing $`q_j`$. The second bound in (38) enters the estimate for the inner products after division by $`\lVert w\rVert_2`$.
 
 The conclusion for $j$ supplies the hypotheses at $j+1$. Keeping the two iterations distinct avoids a circular dependence on the new column.

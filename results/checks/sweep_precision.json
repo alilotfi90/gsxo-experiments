@@ -1,0 +1,21 @@
+{
+  "direct": {
+    "digits": 110,
+    "factorizations": 90,
+    "inputs": 30,
+    "max_ulp": {
+      "kappa": 0,
+      "orth": 0,
+      "rep": 0,
+      "threshold": 0
+    },
+    "relative_tolerance": "1e-85"
+  },
+  "factorizations": 16281,
+  "inputs": 5427,
+  "qrw_sha256": {
+    "CGS": "dd107cdba0d23ac30c15c5fda89b901a882ff1a699d89f36af89a9384afee765",
+    "GSXO": "9cced217e7be0ae2c652ff0ee739eb01f3f51fbea44c9c0bfff11209869e0983",
+    "MGS": "f32295046c9dd5668dbab3534e1c6c53f99d3f9d2e4f812fd520ec002a803876"
+  }
+}

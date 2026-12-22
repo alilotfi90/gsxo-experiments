@@ -72,12 +72,25 @@ def values(data):
         for key in ("orth_ratio", "col_ratio", "f_ratio", "s_ratio", "relaxed"):
             assert max(float(r[key]) for r in group) == float(row[key])
     s = read_csv(data/"precise_sweep.csv")
-    assert len(s) == 324 and len({r["key"] for r in s}) == 108
+    assert len(s) == 16281 and len({r["key"] for r in s}) == 5427
+    assert len({(r["key"], r["method"]) for r in s}) == len(s)
     for m, prefix, printed in ((96, "geometric", 4.53e10), (25, "lauchli", 7.82e10)):
         match(float(pars(m, 24)[2]), printed)
         for r in s:
             if r["key"].startswith(prefix):
                 match(float(r["threshold"]), printed)
+    by_case = {(r["key"], r["method"]): r for r in s}
+    direct = read_csv(RESULTS/"checks/sweep_precision.csv")
+    assert len(direct) == len({(r["key"], r["method"]) for r in direct}) == 90
+    for ref in direct:
+        measured = by_case[ref["key"], ref["method"]]
+        for field in ("kappa", "orth", "rep", "threshold"):
+            assert float(measured[field]) == float(ref[field])
+    steps = read_csv(data/"propagation_summary.csv")
+    assert [int(r["j"]) for r in steps] == list(range(2, 33))
+    match(float(steps[6]["max_q_discrepancy"]), .03, 2)
+    assert all(int(r["q_lt_1e_minus_6"]) == 1024 for r in steps[22:])
+    assert int(steps[-1]["w_lt_248e_minus_10"]) == 1024
     tail = read_csv(data/"lauchli.csv")
     assert len(tail) == 11
     for row in tail:
@@ -89,19 +102,42 @@ def values(data):
     assert len(q) == 33 and all(float(r["first_residual"]) == 0 for r in q)
     assert all(float(r["q11"]) == 1 and float(r["max_other_first"]) == 0
                for r in q if r["method"] == "GSXO")
-    for r in read_csv(data/"comparison.csv"):
+    comparison = read_csv(data/"comparison.csv")
+    assert len(comparison) == 162
+    random = {m: [r for r in comparison if r["family"] == "geometric" and r["method"] == m]
+              for m in ("GSXO", "MGS", "CGS")}
+    for series in random.values():
+        assert [int(r["index"]) for r in series] == list(range(27))
+    for g, m in zip(random["GSXO"], random["MGS"], strict=True):
+        assert float(g["orth"]) < float(m["orth"])
+    wins = [sum(float(by_case[f"geometric_{i}_{t:02d}", "GSXO"]["orth"]) <
+                float(by_case[f"geometric_{i}_{t:02d}", "MGS"]["orth"])
+                for i in range(200)) for t in range(27)]
+    assert (min(wins), max(wins)) == (165, 192)
+    for m, loss in zip(("GSXO", "MGS", "CGS"), (1.55e-9, 5.07e-9, .613)):
+        match(float(random[m][14]["orth"]), loss)
+    assert max(float(r["rep"]) for r in s if r["key"].startswith("geometric")) < 1.98e-16
+    for m in ("GSXO", "MGS"):
+        vals = [float(r["orth"]) for r in random[m]]
+        assert all(x < y for x, y in zip(vals, vals[1:]))
+    for r in comparison:
         group = [x for x in s if x["key"].startswith(r["family"]) and
                  x["key"].endswith(f"_{int(r['index']):02d}") and x["method"] == r["method"]]
-        k = math.prod(float(x["kappa"]) for x in group)**(1/len(group))
+        samples = {int(x["key"].split("_")[1]) for x in group}
+        assert samples == set(range(200 if r["family"] == "geometric" else 1))
+        k = median(float(x["kappa"]) for x in group)
         assert math.isclose(float(r["kappa"]), k, rel_tol=2e-14)
         for err in ("orth", "rep"):
             arr = [float(x[err]) for x in group]
-            assert math.isclose(sum(arr)/len(arr), float(r[err]), rel_tol=3e-15)
-            assert (min(arr), max(arr)) == (float(r[err+"_lo"]), float(r[err+"_hi"]))
+            assert math.isclose(median(arr), float(r[err]), rel_tol=3e-15)
+            for suffix, p in (("_lo", .1), ("_hi", .9)):
+                assert math.isclose(quantile(arr, p), float(r[err+suffix]), rel_tol=3e-15)
 
 
 def quantile(values, p):
     s = sorted(values)
+    if len(s) == 1:
+        return s[0]
     x = (len(s)-1)*p
     i = int(x)
     return s[i]+(s[i+1]-s[i])*(x-i)

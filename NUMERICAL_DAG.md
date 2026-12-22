@@ -29,6 +29,11 @@ flowchart TD
   exact --> mech
   runs --> mech
   gs["One-pass MGS coefficient recurrence"] --> mech
+  gs --> identity["Exact decomposition for the stored MGS coefficients"]
+  exact --> identity
+  identity --> inner["Compare inner products before and after normalization"]
+  runs --> inner
+  inner --> mech
   fixed["Same preceding columns and subtraction order"] --> mech
   mech --> order
   variants["Other rho, sizes, seeds, scalings, permutations and perturbations"] --> limits["Sensitivity and limits of the comparison"]
@@ -50,9 +55,10 @@ flowchart TD
 | Where | Question and inputs | Theoretical reference in the source | Evidence and limits |
 |---|---|---|---|
 | Opening | What is compared and how are errors measured? | alg:GSXO-1, eq:arithmetic, eq:column-error-definition | Define the two errors once and give the code location. Comparisons use the stored input, including its rounding. |
-| 4.1 | What changes with the condition number? | eq:parameters, eq:beta, eq:smallness, eq:orth-bound, eq:repr-bound | A four-panel figure contrasts the methods. A matrix with prescribed singular values need not have exactly that spectrum after rounding. The three random orientations are reused across targets. |
+| 4.1 | What changes with the condition number? | eq:parameters, eq:beta, eq:smallness, eq:orth-bound, eq:repr-bound | A four-panel figure contrasts the methods. A matrix with prescribed singular values need not have exactly that spectrum after rounding. Reuse each of 200 independent pairs of factors across the 27 targets. Summarize each target by medians and the 10th and 90th percentiles. |
 | 4.1 | Why does GSXO loss decrease on this Läuchli example? | The given matrix and the computed first row of Q | Inspect all eleven large targets. A row identity and a small trailing block explain this branch only. |
 | 4.2 | Does column order matter at fixed singular values? | eq:gsxo-projector-intro, eq:local-model, eq:unnormalized, eq:cross-q | First define the bidiagonal factor, then the two orders. Pair each matrix with its reversal. Separate exact vector norms from measured ones. Contrast medians, quantiles, fractions of wins and representativity. |
+| 4.2 | Do earlier inner products reappear in the next column? | Single-pass MGS equations on a fixed basis and the computed coefficient identity | Compare all 31 updates of each 32-column input before normalization. For columns 3 through 32 compare the two vectors of inner products with their common predecessors. The observed range of agreement depends on the data. |
 | Supplement | What limits the effect? | Same identities, with the additional analysis kept separate | Change one feature at a time where possible. Variants sharing a frame are paired interventions, not new independent draws. |
 | 4.3 | How conservative are the bounds? | eq:smallness, eq:orth-bound, eq:prefix-conditioning, eq:column-bound, eq:repr-bound | Divide before maximizing, over columns when relevant. Report counts inside and errors outside separately. Keep the original full-matrix denominator as a cross-check. |
 

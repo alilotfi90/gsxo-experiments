@@ -96,9 +96,10 @@ def special_cases():
 
 def selected():
     """Boundary and sensitivity cases selected independently of the observed errors."""
-    with np.load(DATA/"sweep.npz", allow_pickle=False) as z:
-        for name in ("geometric_0_00", "geometric_1_19", "geometric_2_26",
-                     "lauchli_0_15", "lauchli_0_16", "lauchli_0_26"):
+    for name in ("geometric_0_00", "geometric_1_19", "geometric_2_26",
+                 "lauchli_0_15", "lauchli_0_16", "lauchli_0_26"):
+        archive = "sweep_lauchli.npz" if name.startswith("lauchli") else "sweep_000.npz"
+        with np.load(DATA/archive, allow_pickle=False) as z:
             yield name, z[name], METHODS
     for shape, idx in ((0, 3), (1, 4), (2, 3)):
         for spectrum in (0, 1):

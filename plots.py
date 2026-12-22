@@ -107,7 +107,7 @@ def comparison(rows, filename):
                 x, y = vec(group, "kappa"), vec(group, k)
                 if not j:
                     panel.fill_between(x, vec(group, k+"_lo"), vec(group, k+"_hi"),
-                                       color=STYLES[method][0], lw=0, alpha=.10, zorder=1)
+                                       color=STYLES[method][0], lw=0, alpha=.18, zorder=1)
                 panel.plot(x, y, markevery=(t, 3), **style(method, 3.45), zorder=3+t)
     fig.savefig(filename, format="pdf", backend="pgf")
     plt.close(fig)

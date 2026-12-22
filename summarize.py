@@ -5,9 +5,9 @@ import numpy as np
 from scipy.stats import binom
 from scipy.special import ndtri
 from studies import RESULTS, read_csv, write_csv, METHODS, SHAPES, SPECTRA
-from design import write_json
+from design import write_json, SWEEP_PAIRS
 
-NROWS = {"sweep": 324, "bounds": 6010, "paired": 58368}
+NROWS = {"sweep": 27*(SWEEP_PAIRS+1)*len(METHODS), "bounds": 6010, "paired": 58368}
 KEYS = {"sweep": ("key", "method"), "bounds": ("file", "key"),
         "paired": ("group", "m", "n", "sample", "rho", "noise", "order")}
 
@@ -43,20 +43,20 @@ def merged(folder, name):
 
 def sweep_summary(rows, out):
     summary = []
-    for family, count in (("geometric", 3), ("lauchli", 1)):
+    for family, count in (("geometric", SWEEP_PAIRS), ("lauchli", 1)):
         for idx in range(27):
             group = [r for r in rows if r["family"] == family and int(r["index"]) == idx]
             assert len(group) == len(METHODS)*count
             for method in METHODS:
                 s = [r for r in group if r["method"] == method]
                 assert len(s) == count
-                x = exp(np.mean([log(float(r["kappa"])) for r in s]))
+                x = np.median([float(r["kappa"]) for r in s])
                 point = dict(family=family, index=idx, method=method, kappa=x,
                              m=s[0]["m"], n=s[0]["n"])
                 for k in ("orth", "rep"):
                     ar = [float(r[k]) for r in s]
-                    point[k] = np.mean(ar)
-                    point[k+"_lo"], point[k+"_hi"] = min(ar), max(ar)
+                    lo, mid, hi = np.quantile(ar, [.1, .5, .9], method="linear")
+                    point[k], point[k+"_lo"], point[k+"_hi"] = mid, lo, hi
                 summary.append(point)
     write_csv(out/"comparison.csv", summary)
     tail = [r for r in rows if r["family"] == "lauchli" and float(r["target"]) >= 1e9]

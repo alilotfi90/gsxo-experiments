@@ -6,6 +6,7 @@ This second evaluation does not form binary64 Gram or residual products.
 from studies import (DATA, RESULTS, ProcessPoolExecutor, factor,
                      families, designs, variant, read_csv, write_csv, METHODS)
 from pathlib import Path
+from design import sweep_files, SWEEP_PAIRS
 import hashlib
 import numpy as np
 from flint import arb, arb_mat, fmpz_mat, ctx
@@ -122,6 +123,17 @@ def single(a, method, prefix):
     return values(a, method, exact_input(a), prefix)
 
 
+def comparison(a):
+    inp = exact_input(a)
+    result = {}
+    for method in METHODS:
+        v = values(a, method, inp, False)
+        result.update(kappa=v["kappa"], threshold=v["threshold"])
+        for error in ("orth", "rep"):
+            result[method + "_" + error] = v[error]
+    return result
+
+
 def paired(a):
     inp = exact_input(a)
     g = values(a, "GSXO", inp, False)
@@ -146,10 +158,13 @@ def part(args):
                 for name in ("orth_ratio", "relaxed", "col_ratio", "f_ratio", "s_ratio"):
                     row.setdefault(name, "")
                 rows.append(row)
-            elif filename == "sweep.npz":
+            elif filename.startswith("sweep_"):
+                c = certify(comparison, raw)
                 for method in METHODS:
-                    rows.append(dict(key=key, method=method,
-                                     **certify(single, raw, method, False)))
+                    rows.append(dict(key=key, method=method, kappa=c["kappa"],
+                                     orth=c[method+"_orth"], rep=c[method+"_rep"],
+                                     threshold=c["threshold"], bits=c["bits"],
+                                     min_accuracy=c["min_accuracy"]))
             else:
                 m, n = raw.shape
                 assert key == f"r{i:04d}"
@@ -172,7 +187,9 @@ def run(out=RESULTS, workers=4, kinds=("sweep", "bounds", "paired")):
     work = out/"precision_parts"
     work.mkdir(parents=True, exist_ok=True)
     tasks = {}
-    tasks["sweep"] = [("sweep.npz", i, i+3) for i in range(0, 108, 3)]
+    tasks["sweep"] = [(name, i, min(i+6, count)) for name in sweep_files()
+                      for count in [27 if name == "sweep_lauchli.npz" else 540]
+                      for i in range(0, count, 6)]
     tasks["bounds"] = [(p.name, i, min(i+10, count))
                        for p in sorted(DATA.glob("bounds*.npz"))
                        for count in [1 if p.name.startswith("bounds_3_") else 200]
@@ -190,7 +207,7 @@ def run(out=RESULTS, workers=4, kinds=("sweep", "bounds", "paired")):
             rows = [row for job in todo for row in read_csv(job.result())]
             if kind == "sweep":
                 rows.sort(key=lambda r: (r["key"], METHODS.index(r["method"])))
-            assert len(rows) == dict(bounds=6010, paired=58368, sweep=324)[kind]
+            assert len(rows) == dict(bounds=6010, paired=58368, sweep=27*(SWEEP_PAIRS+1)*len(METHODS))[kind]
             write_csv(out/f"precise_{kind}.csv", rows)
             print(kind, len(rows), 'rows. Minimum accuracy',
                   min(int(r['min_accuracy']) for r in rows), flush=True)

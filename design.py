@@ -15,6 +15,7 @@ FIGS = ROOT / "figures"
 SPECTRA = ("geometric", "single_small")
 SHAPES = [(32, 8), (64, 16), (96, 24), (1000, 100)]
 DIMENSIONS = (4, 8, 12, 16, 20, 24, 28, 32)
+SWEEP_PAIRS = 200
 PRIMARY = 1024
 AUXILIARY = 256
 MAIN_SEEDS = (20261221, 20261222, 20261223, 20261224)
@@ -45,7 +46,7 @@ def frame(rng, m, n, positive=True):
 def sweep():
     """The sweep predates the positive-diagonal convention of the other studies."""
     for fam in ("geometric", "lauchli"):
-        seeds = [20261105, 20261106, 20261107] if fam == "geometric" else [None]
+        seeds = range(20261105, 20261105 + SWEEP_PAIRS) if fam == "geometric" else [None]
         for sample, seed in enumerate(seeds):
             if seed is not None:
                 rng = np.random.default_rng(seed)
@@ -90,8 +91,30 @@ def families():
     yield from EXTRA
 
 
+def sweep_files():
+    return [f"sweep_{i:03d}.npz" for i in range(0, SWEEP_PAIRS, 20)] + ["sweep_lauchli.npz"]
+
+
+def sweep_blocks():
+    from itertools import islice
+    inputs = sweep()
+    for filename in sweep_files():
+        count = 27 if filename == "sweep_lauchli.npz" else 20 * 27
+        block = dict(islice(inputs, count))
+        assert len(block) == count
+        yield filename, block
+    assert next(inputs, None) is None
+
+
+def sweep_inputs():
+    for filename in sweep_files():
+        with np.load(DATA/filename, allow_pickle=False) as block:
+            for key in block.files:
+                yield key, block[key]
+
+
 def blocks():
-    yield "sweep.npz", dict(sweep())
+    yield from sweep_blocks()
     yield from bounds()
     for m, n, size in families():
         yield f"frames_{m}_{n}.npz", {f"r{i:04d}": frame(rng_for(m, n, i), m, n)

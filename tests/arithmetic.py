@@ -70,8 +70,10 @@ def test_order():
             compare(frame, rng.standard_normal(4*k))
             count += 1
     matrices = []
-    with np.load(DATA/"sweep.npz", allow_pickle=False) as f:
-        matrices.extend(f[key] for key in ("geometric_2_26", "lauchli_0_16"))
+    for archive, key in (("sweep_000.npz", "geometric_2_26"),
+                         ("sweep_lauchli.npz", "lauchli_0_16")):
+        with np.load(DATA/archive, allow_pickle=False) as f:
+            matrices.append(f[key])
     with np.load(DATA/"frames_128_32.npz", allow_pickle=False) as f:
         matrices.extend(variant(f["r0503"], 503, order) for order in ("forward", "reverse"))
     solves = 0

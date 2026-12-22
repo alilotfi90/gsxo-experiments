@@ -1,20 +1,20 @@
-[INFORMATION] Line 361 ('#check @Papers.GSXO.V10.acc_sum'): @Papers.GSXO.V10.acc_sum : ∀ {T : Type} [inst : AddCommMonoid T] (f : ℕ → T) (k : ℕ),
+[INFORMATION] Line 404 ('#check @Papers.GSXO.V10.acc_sum'): @Papers.GSXO.V10.acc_sum : ∀ {T : Type} [inst : AddCommMonoid T] (f : ℕ → T) (k : ℕ),
   Papers.GSXO.V10.acc 0 (fun x1 x2 => x1 + x2) f k = ∑ i ∈ Finset.range k, f i
-[INFORMATION] Line 362 ('#print axioms Papers.GSXO.V10.acc_sum'): 'Papers.GSXO.V10.acc_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
-[INFORMATION] Line 363 ('#check @Papers.GSXO.V10.prod_zero'): @Papers.GSXO.V10.prod_zero : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+[INFORMATION] Line 405 ('#print axioms Papers.GSXO.V10.acc_sum'): 'Papers.GSXO.V10.acc_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 406 ('#check @Papers.GSXO.V10.prod_zero'): @Papers.GSXO.V10.prod_zero : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
   (x y : Papers.GSXO.V10.Col ℝ) (k : ℕ),
   (∀ i < k, x i = 0) → Papers.GSXO.V10.prod (Papers.GSXO.V10.exactOps E) x y k = 0
-[INFORMATION] Line 364 ('#print axioms Papers.GSXO.V10.prod_zero'): 'Papers.GSXO.V10.prod_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-[INFORMATION] Line 365 ('#check @Papers.GSXO.V10.gram_identity'): @Papers.GSXO.V10.gram_identity : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {k : ℕ}
+[INFORMATION] Line 407 ('#print axioms Papers.GSXO.V10.prod_zero'): 'Papers.GSXO.V10.prod_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 408 ('#check @Papers.GSXO.V10.gram_identity'): @Papers.GSXO.V10.gram_identity : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {k : ℕ}
   {q : Papers.GSXO.V10.Col E},
   Papers.GSXO.V10.ON q k →
     ∀ {i j : ℕ}, i < k → j < k → Papers.GSXO.V10.gram (Papers.GSXO.V10.exactOps E) q i j = if i = j then 1 else 0
-[INFORMATION] Line 366 ('#print axioms Papers.GSXO.V10.gram_identity'): 'Papers.GSXO.V10.gram_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-[INFORMATION] Line 367 ('#check @Papers.GSXO.V10.cholesky_identity'): @Papers.GSXO.V10.cholesky_identity : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {k : ℕ}
+[INFORMATION] Line 409 ('#print axioms Papers.GSXO.V10.gram_identity'): 'Papers.GSXO.V10.gram_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 410 ('#check @Papers.GSXO.V10.cholesky_identity'): @Papers.GSXO.V10.cholesky_identity : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {k : ℕ}
   {q : Papers.GSXO.V10.Col E},
   Papers.GSXO.V10.ON q k → ∀ t ≤ k, ∀ (i j : ℕ), i < k → j < t → Papers.GSXO.V10.lower q t i j = if i = j then 1 else 0
-[INFORMATION] Line 368 ('#print axioms Papers.GSXO.V10.cholesky_identity'): 'Papers.GSXO.V10.cholesky_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-[INFORMATION] Line 369 ('#check @Papers.GSXO.V10.cholesky_pivots'): @Papers.GSXO.V10.cholesky_pivots : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {k : ℕ}
+[INFORMATION] Line 411 ('#print axioms Papers.GSXO.V10.cholesky_identity'): 'Papers.GSXO.V10.cholesky_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 412 ('#check @Papers.GSXO.V10.cholesky_pivots'): @Papers.GSXO.V10.cholesky_pivots : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {k : ℕ}
   {q : Papers.GSXO.V10.Col E},
   Papers.GSXO.V10.ON q k →
     ∀ {t : ℕ},
@@ -24,14 +24,14 @@
                 (Papers.GSXO.V10.lower q t t) t =
             1 ∧
           Papers.GSXO.V10.lower q k t t = 1
-[INFORMATION] Line 370 ('#print axioms Papers.GSXO.V10.cholesky_pivots'): 'Papers.GSXO.V10.cholesky_pivots' depends on axioms: [propext, Classical.choice, Quot.sound]
-[INFORMATION] Line 371 ('#check @Papers.GSXO.V10.forward_identity'): @Papers.GSXO.V10.forward_identity : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {k : ℕ}
+[INFORMATION] Line 413 ('#print axioms Papers.GSXO.V10.cholesky_pivots'): 'Papers.GSXO.V10.cholesky_pivots' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 414 ('#check @Papers.GSXO.V10.forward_identity'): @Papers.GSXO.V10.forward_identity : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {k : ℕ}
   {q : Papers.GSXO.V10.Col E},
   Papers.GSXO.V10.ON q k →
     ∀ (s : Papers.GSXO.V10.Col ℝ),
       ∀ t ≤ k, ∀ i < t, Papers.GSXO.V10.forward (Papers.GSXO.V10.exactOps E) (Papers.GSXO.V10.lower q k) s t i = s i
-[INFORMATION] Line 372 ('#print axioms Papers.GSXO.V10.forward_identity'): 'Papers.GSXO.V10.forward_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-[INFORMATION] Line 373 ('#check @Papers.GSXO.V10.backward_identity'): @Papers.GSXO.V10.backward_identity : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {k : ℕ}
+[INFORMATION] Line 415 ('#print axioms Papers.GSXO.V10.forward_identity'): 'Papers.GSXO.V10.forward_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 416 ('#check @Papers.GSXO.V10.backward_identity'): @Papers.GSXO.V10.backward_identity : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {k : ℕ}
   {q : Papers.GSXO.V10.Col E},
   Papers.GSXO.V10.ON q k →
     ∀ (y : Papers.GSXO.V10.Col ℝ),
@@ -39,42 +39,60 @@
         ∀ (i : ℕ),
           k - t ≤ i →
             i < k → Papers.GSXO.V10.backward (Papers.GSXO.V10.exactOps E) (Papers.GSXO.V10.lower q k) y k t i = y i
-[INFORMATION] Line 374 ('#print axioms Papers.GSXO.V10.backward_identity'): 'Papers.GSXO.V10.backward_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-[INFORMATION] Line 375 ('#check @Papers.GSXO.V10.solve_identity'): @Papers.GSXO.V10.solve_identity : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {k : ℕ}
+[INFORMATION] Line 417 ('#print axioms Papers.GSXO.V10.backward_identity'): 'Papers.GSXO.V10.backward_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 418 ('#check @Papers.GSXO.V10.solve_identity'): @Papers.GSXO.V10.solve_identity : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {k : ℕ}
   {q : Papers.GSXO.V10.Col E},
   Papers.GSXO.V10.ON q k →
     ∀ (s : Papers.GSXO.V10.Col ℝ),
       ∀ i < k,
         Papers.GSXO.V10.solve (Papers.GSXO.V10.exactOps E) (Papers.GSXO.V10.gram (Papers.GSXO.V10.exactOps E) q) s k i =
           s i
-[INFORMATION] Line 376 ('#print axioms Papers.GSXO.V10.solve_identity'): 'Papers.GSXO.V10.solve_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-[INFORMATION] Line 377 ('#check @Papers.GSXO.V10.modified_prefix'): @Papers.GSXO.V10.modified_prefix : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+[INFORMATION] Line 419 ('#print axioms Papers.GSXO.V10.solve_identity'): 'Papers.GSXO.V10.solve_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 420 ('#check @Papers.GSXO.V10.modified_prefix'): @Papers.GSXO.V10.modified_prefix : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
   (q : Papers.GSXO.V10.Col E) (a : E) (k i : ℕ),
   i ≤ k →
     (Papers.GSXO.V10.modified (Papers.GSXO.V10.exactOps E) q a i).w =
       a - ∑ j ∈ Finset.range i, (Papers.GSXO.V10.modified (Papers.GSXO.V10.exactOps E) q a k).r j • q j
-[INFORMATION] Line 378 ('#print axioms Papers.GSXO.V10.modified_prefix'): 'Papers.GSXO.V10.modified_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
-[INFORMATION] Line 379 ('#check @Papers.GSXO.V10.modified_at'): @Papers.GSXO.V10.modified_at : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+[INFORMATION] Line 421 ('#print axioms Papers.GSXO.V10.modified_prefix'): 'Papers.GSXO.V10.modified_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 422 ('#check @Papers.GSXO.V10.modified_at'): @Papers.GSXO.V10.modified_at : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
   (q : Papers.GSXO.V10.Col E) (a : E) (k i : ℕ),
   i < k →
     (Papers.GSXO.V10.modified (Papers.GSXO.V10.exactOps E) q a k).r i =
       inner ℝ (q i) (Papers.GSXO.V10.modified (Papers.GSXO.V10.exactOps E) q a i).w
-[INFORMATION] Line 380 ('#print axioms Papers.GSXO.V10.modified_at'): 'Papers.GSXO.V10.modified_at' depends on axioms: [propext, Classical.choice, Quot.sound]
-[INFORMATION] Line 381 ('#check @Papers.GSXO.V10.mgs_coefficient'): @Papers.GSXO.V10.mgs_coefficient : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+[INFORMATION] Line 423 ('#print axioms Papers.GSXO.V10.modified_at'): 'Papers.GSXO.V10.modified_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 424 ('#check @Papers.GSXO.V10.mgs_coefficient'): @Papers.GSXO.V10.mgs_coefficient : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
   (q : Papers.GSXO.V10.Col E) (a : E) (k i : ℕ),
   i < k →
     have r := (Papers.GSXO.V10.modified (Papers.GSXO.V10.exactOps E) q a k).r;
     r i = inner ℝ (q i) a - ∑ j ∈ Finset.range i, inner ℝ (q i) (q j) * r j
-[INFORMATION] Line 382 ('#print axioms Papers.GSXO.V10.mgs_coefficient'): 'Papers.GSXO.V10.mgs_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
-[INFORMATION] Line 383 ('#check @Papers.GSXO.V10.mgs_remaining'): @Papers.GSXO.V10.mgs_remaining : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+[INFORMATION] Line 425 ('#print axioms Papers.GSXO.V10.mgs_coefficient'): 'Papers.GSXO.V10.mgs_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 426 ('#check @Papers.GSXO.V10.mgs_remaining'): @Papers.GSXO.V10.mgs_remaining : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
   (q : Papers.GSXO.V10.Col E) (a : E) (k i : ℕ),
   i < k →
     have p := Papers.GSXO.V10.modified (Papers.GSXO.V10.exactOps E) q a k;
     inner ℝ (q i) p.w = p.r i - ∑ j ∈ Finset.Ico i k, inner ℝ (q i) (q j) * p.r j
-[INFORMATION] Line 384 ('#print axioms Papers.GSXO.V10.mgs_remaining'): 'Papers.GSXO.V10.mgs_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
-[INFORMATION] Line 385 ('#check @Papers.GSXO.V10.corrected_remaining'): @Papers.GSXO.V10.corrected_remaining : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+[INFORMATION] Line 427 ('#print axioms Papers.GSXO.V10.mgs_remaining'): 'Papers.GSXO.V10.mgs_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 428 ('#check @Papers.GSXO.V10.corrected_remaining'): @Papers.GSXO.V10.corrected_remaining : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
   (q : Papers.GSXO.V10.Col E) (a : E) (k : ℕ) (r : Papers.GSXO.V10.Col ℝ),
   (∀ i < k, ∑ j ∈ Finset.range k, inner ℝ (q i) (q j) * r j = inner ℝ (q i) a) →
     ∀ i < k, inner ℝ (q i) (a - Papers.GSXO.V10.projection (Papers.GSXO.V10.exactOps E) q r k) = 0
-[INFORMATION] Line 386 ('#print axioms Papers.GSXO.V10.corrected_remaining'): 'Papers.GSXO.V10.corrected_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
-[INFORMATION] Line 387 ('#print axioms Papers.GSXO.V10.corrected_remaining'): 'Papers.GSXO.V10.corrected_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 429 ('#print axioms Papers.GSXO.V10.corrected_remaining'): 'Papers.GSXO.V10.corrected_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 430 ('#check @Papers.GSXO.V10.mgs_computed_identity'): @Papers.GSXO.V10.mgs_computed_identity : ∀ {m k : ℕ} (Q : Matrix (Fin m) (Fin (k + 1)) ℝ) (a w : Fin m → ℝ)
+  (r : Fin (k + 1) → ℝ) (ρ : ℝ),
+  have G := Q.transpose * Q;
+  have L := Matrix.of fun i j => if j < i then G i j else 0;
+  have B := 1 + L - G;
+  have e := Pi.single (Fin.last k) 1;
+  have g := Q.transpose.mulVec a - (1 + L).mulVec r;
+  have f := w - (a - Q.mulVec r);
+  Q.transpose.mulVec w = -ρ • B.mulVec e + B.mulVec (r + ρ • e) + g + Q.transpose.mulVec f
+[INFORMATION] Line 431 ('#print axioms Papers.GSXO.V10.mgs_computed_identity'): 'Papers.GSXO.V10.mgs_computed_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 432 ('#check @Papers.GSXO.V10.mgs_last_contribution'): @Papers.GSXO.V10.mgs_last_contribution : ∀ {m k : ℕ} (Q : Matrix (Fin m) (Fin (k + 1)) ℝ) (ρ : ℝ),
+  ∀ i < Fin.last k,
+    have G := Q.transpose * Q;
+    have L := Matrix.of fun i j => if j < i then G i j else 0;
+    have B := 1 + L - G;
+    have e := Pi.single (Fin.last k) 1;
+    (-ρ • B.mulVec e) i = ρ * Q.col i ⬝ᵥ Q.col (Fin.last k)
+[INFORMATION] Line 433 ('#print axioms Papers.GSXO.V10.mgs_last_contribution'): 'Papers.GSXO.V10.mgs_last_contribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 434 ('#print axioms Papers.GSXO.V10.mgs_computed_identity'): 'Papers.GSXO.V10.mgs_computed_identity' depends on axioms: [propext, Classical.choice, Quot.sound]

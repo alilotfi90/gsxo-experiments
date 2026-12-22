@@ -1,7 +1,9 @@
 module
 
 public import Solve
+public import Mathlib.Data.Matrix.Mul
 import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Tactic.Abel
 
 /-!
 # A single projection with fixed previous columns
@@ -92,5 +94,46 @@ theorem corrected_remaining (q : Col E) (a : E) (k : ℕ) (r : Col ℝ)
   exact sum_congr rfl fun j _ => by rw [real_inner_smul_right, mul_comm]
 
 end
+end
+end Papers.GSXO.V10
+
+namespace Papers.GSXO.V10
+public section
+open Matrix
+open scoped Matrix
+
+variable {m k : ℕ}
+
+/-- The computed coefficients and update can have nonzero residuals. Their contributions
+are separated from the last column of the Gram matrix before normalization. -/
+theorem mgs_computed_identity (Q : Matrix (Fin m) (Fin (k+1)) ℝ)
+    (a w : Fin m → ℝ) (r : Fin (k+1) → ℝ) (ρ : ℝ) :
+    let G := Qᵀ * Q
+    let L := Matrix.of fun i j ↦ if j < i then G i j else 0
+    let B := 1 + L - G
+    let e := Pi.single (Fin.last k) (1 : ℝ)
+    let g := Qᵀ *ᵥ a - (1 + L) *ᵥ r
+    let f := w - (a - Q *ᵥ r)
+    Qᵀ *ᵥ w = (-ρ) • (B *ᵥ e) + B *ᵥ (r + ρ • e) + g + Qᵀ *ᵥ f := by
+  dsimp only
+  simp only [mulVec_add, mulVec_sub, mulVec_smul, sub_mulVec, mulVec_mulVec, neg_smul]
+  abel
+
+/-- Above the diagonal the leading term is ρ times the inner product with the last column. -/
+theorem mgs_last_contribution (Q : Matrix (Fin m) (Fin (k+1)) ℝ)
+    (ρ : ℝ) (i : Fin (k+1)) (hi : i < Fin.last k) :
+    let G := Qᵀ * Q
+    let L := Matrix.of fun i j ↦ if j < i then G i j else 0
+    let B := 1 + L - G
+    let e := Pi.single (Fin.last k) (1 : ℝ)
+    ((-ρ) • (B *ᵥ e)) i = ρ * (Q.col i ⬝ᵥ Q.col (Fin.last k)) := by
+  dsimp only
+  rw [mulVec_single_one, Pi.smul_apply, smul_eq_mul]
+  change -ρ * ((1 : Matrix _ _ ℝ) i (Fin.last k) +
+    (if Fin.last k < i then (Qᵀ * Q) i (Fin.last k) else 0) -
+    (Qᵀ * Q) i (Fin.last k)) = _
+  rw [one_apply_ne hi.ne, ite_eq_right (not_lt.mpr hi.le), add_zero, zero_sub, neg_mul_neg]
+  rfl
+
 end
 end Papers.GSXO.V10

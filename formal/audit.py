@@ -15,7 +15,7 @@ GROUPS = {
     "qr": (CORE, "gsxo_solves"),
     "family": (CORE + ["Bidiagonal", "Reverse"], "reversed_last"),
     "spectra": (["Spectra"], "lauchli_target"),
-    "projection": (["Kernel", "Solve", "OnePass"], "corrected_remaining"),
+    "projection": (["Kernel", "Solve", "OnePass"], "mgs_computed_identity"),
 }
 STANDARD = {"Classical.choice", "propext", "Quot.sound"}
 

@@ -25,3 +25,11 @@ Hypothesis varies dimensions, integer entries, column order and powers-of-two sc
 ## Independent high-precision calculation
 
 `high_precision.csv` contains a predetermined subset of sweep, bound and bidiagonal tests. In these cases the MPFR factors are reevaluated with mpmath at 85 decimal digits. The singular values of A and the residual are computed by direct rectangular SVD. A symmetric eigensolver gives the spectral norm of the orthogonality error. This calculation uses neither the integer products nor the eigensolver in the main measurement code. Each independently rounded matrix entry is compared to the corresponding integer-based value, and the two norm estimates and condition number are compared to the interval calculation after binary64 conversion. The columns ending in `_ulp` measure differences in units of the local binary64 spacing. These are numerical comparisons, distinct from the exact-arithmetic proofs in `formal/`.
+
+## Condition numbers and successive MGS columns
+
+Run `python tests/sweep_precision.py build/checks` for all 5,427 matrices in Section 4.1. This compares 16,281 factorizations entry by entry. The archived regression test covers the first three Gaussian pairs and all 27 deterministic examples again. Its original `sweep.npz` key identifies the subset now in `sweep_000.npz` and `sweep_lauchli.npz`. Count those 324 factorizations only once.
+
+For each target we select one of the additional Gaussian pairs by index, independently of the errors. We also select three deterministic cases. For all three methods we repeat the binary64 operations in MPFR, then compute the singular values and symmetric eigenvalues directly at 110 decimal digits. The test compares the 90 results with freshly computed Arb enclosures before rounding and reports differences after binary64 conversion in `sweep_precision.csv` and `sweep_precision.json`.
+
+Run `python tests/propagation.py results` to compare the MGS inner products in Section 4.2 with a second calculation from the stored inputs. It applies the updates to the remaining columns, forms the differences before the inner products using Python integers, and evaluates the ratios with 320-bit MPFR arithmetic. See [the derivation and sample sizes](../MECHANISM.md).

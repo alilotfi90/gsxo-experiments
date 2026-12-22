@@ -29,29 +29,38 @@ def add(h, x):
     h.update(x.astype("<f8", copy=False).tobytes("C"))
 
 
+def archived_inputs(filename):
+    """Use the first three Gaussian pairs and all deterministic targets for the old hashes."""
+    filenames = ("sweep_000.npz", "sweep_lauchli.npz") if filename == "sweep.npz" else (filename,)
+    for name in filenames:
+        with np.load(DATA/name, allow_pickle=False) as z:
+            for key in sorted(z.files):
+                if name == "sweep_000.npz" and int(key.split("_")[1]) >= 3:
+                    continue
+                yield key, z[key]
+
+
 def check_archive():
     expected = json.loads(Path(__file__).with_name("archived_hashes.json").read_bytes())
     count = {"inputs": 0, "pairs": 0, "GSXO": 0, "MGS": 0, "CGS": 0}
     for filename, methods in expected.items():
-        with np.load(DATA / filename, allow_pickle=False) as z:
-            digests = {name: hashlib.sha256() for name in methods}
-            for key in sorted(z.files):
-                a = z[key]
-                count["inputs"] += 1
-                for method in methods:
-                    current = factor(a, method)
-                    if method == "CGS":
-                        ref = scalar64(a, method)
-                    else:
-                        ref = right_looking(a.T.copy(), method == "GSXO")
-                    factors_equal(current, ref, (filename, key, method))
-                    count["pairs"] += 1
-                    count[method] += 1
-                    add(digests[method], current[0])
-                    add(digests[method], current[1])
-            for method, h in digests.items():
-                if h.hexdigest() != methods[method]:
-                    raise AssertionError((filename, method, h.hexdigest()))
+        digests = {name: hashlib.sha256() for name in methods}
+        for key, a in archived_inputs(filename):
+            count["inputs"] += 1
+            for method in methods:
+                current = factor(a, method)
+                if method == "CGS":
+                    ref = scalar64(a, method)
+                else:
+                    ref = right_looking(a.T.copy(), method == "GSXO")
+                factors_equal(current, ref, (filename, key, method))
+                count["pairs"] += 1
+                count[method] += 1
+                add(digests[method], current[0])
+                add(digests[method], current[1])
+        for method, h in digests.items():
+            if h.hexdigest() != methods[method]:
+                raise AssertionError((filename, method, h.hexdigest()))
     if count["inputs"] != 6118 or count["pairs"] != 6334:
         raise AssertionError(count)
     return count

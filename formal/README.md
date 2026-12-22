@@ -16,7 +16,7 @@ The ordinary build checks the modules separately and produces the executable for
 
 ## Local LEAP check
 
-Run `python audit.py --check-reports` to compare the archived hashes, theorem names and axiom lists with the current sources. This is an integrity check only. The four groups overlap and contain 61 distinct theorems in total.
+Run `python audit.py --check-reports` to compare the archived hashes, theorem names and axiom lists with the current sources. This is an integrity check only. The four groups overlap and contain 63 distinct theorems in total.
 
 Use the [LEAP verification tool](https://github.com/google-deepmind/superhuman/tree/main/leap) from an existing local installation. With `lean_verifier_tool_bin` on the search path and the build above available, run
 
@@ -38,6 +38,18 @@ For an installation of [LEAP CLI](https://github.com/billkunghappy/LEAP-CLI) wit
 | Reverse.lean | `reversed_last` proves that after reversal the last exact vector is $z/S$ where $z=\sum_{i=0}^{n}\rho^i u_i$ and $S=\sum_{i=0}^{n}(\rho^i)^2$. Its norm is $1/\sqrt S$ and the corresponding ratio is $\sqrt S$. |
 | Spectra.lean | `singular_permutation` preserves the full list of singular values, defined by the square roots of the eigenvalues of $A^TA$. `left_isometry_sv` covers $UR$. `random_target` checks the condition number for orthonormal factors and a diagonal with entries in $[1/K,1]$ attaining both endpoints. `lauchli_target` proves the prescribed condition number of the normalized Läuchli matrix for at least two columns and $K>1$. These are formulas before rounding. |
 | OnePass.lean | `mgs_coefficient` and `mgs_remaining` give the exact MGS coefficient recurrence and the resulting inner products for any fixed previous columns. `corrected_remaining` gives zero inner products if the coefficients solve the normal equations exactly. It makes no assumption that a floating-point solve attains equality. |
+
+## Inner products in the MGS experiment
+
+The two final theorems of `OnePass.lean` use an $m\times(k+1)$ matrix $Q$. Its last column has index `Fin.last k`, corresponding to the last of the previously computed columns in Section 4.2. In this paragraph $e$ is the last coordinate vector. Let $G=Q^TQ$, let $L$ be its strictly lower triangular part, and put $B=I+L-G$.
+
+For any stored $a,r,w$, `mgs_computed_identity` defines $g=Q^Ta-(I+L)r$ and $f=w-(a-Qr)$ and proves
+
+$$
+Q^Tw=-\rho Be+B(r+\rho e)+g+Q^Tf.
+$$
+
+For $i$ preceding the last column, `mgs_last_contribution` gives $(-\rho Be)_i=\rho q_i^T q_{\rm last}$. Both identities hold over the reals for arbitrary $Q$ and $\rho$, without assuming $Q^TQ=I$ or a particular rounding model. The [measurements](../MECHANISM.md) address how large the other terms are and how normalization affects the inner products.
 
 ## Executable comparison
 

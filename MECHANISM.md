@@ -1,4 +1,4 @@
-# Orthogonality of the last column
+# Orthogonality of the computed columns
 
 We form $a_1=u_1$ and $a_j=u_j-2u_{j-1}$ from the columns of the QR factor $U$ of a Gaussian matrix. We use the same 1,024 matrices at each of $n=8,16,24,32$ as in the comparison with $m=4n$. We use each matrix in the original and reversed orders. In the following experiment $Q$ consists of the first $k=n-1$ computed columns and $a$ is the last input column in the specified order.
 
@@ -26,30 +26,60 @@ The starting basis matters. When we fix the first 31 GSXO columns instead and us
 
 ## Earlier inner products in MGS
 
-Let $G=Q^TQ$, let $G_L$ be the strictly lower triangular part of $G$, and put $D=I+G_L-G$. We use the stored $Q$ in these expressions, so the diagonal entries of $D$ need not vanish. If the last MGS step on this given $Q$ were performed in exact arithmetic, then
+Let $G=Q^TQ$, let $G_L$ be the strictly lower triangular part of $G$, and put $B=I+G_L-G$. We use the stored $Q$ in these expressions, so the diagonal entries of $B$ need not vanish. If the last MGS step on this given $Q$ were performed in exact arithmetic, then
 
 $$
 r_i=q_i^T\left(a-\sum_{\ell<i}q_\ell r_\ell\right),
-\qquad (I+G_L)r=Q^Ta,\qquad Q^T(a-Qr)=Dr .
+\qquad (I+G_L)r=Q^Ta,\qquad Q^T(a-Qr)=Br .
 $$
 
 Solving $Gr=Q^Ta$ exactly instead would give $Q^T(a-Qr)=0$. For the computed $r,w$ define $f=w-(a-Qr)$ and $h=Q^Ta-Gr$. Then
 
 $$
 Q^Tw=h+Q^Tf,\qquad
-h=Dr+\delta,\qquad
-\delta=Q^Ta-(I+G_L)r .
+h=Br+g,\qquad
+g=Q^Ta-(I+G_L)r .
 $$
 
-We evaluate these identities on the actual computed vectors. With MGS throughout and $n=32$ in the original order, the medians of $\|Dr\|_2$, $\|\delta\|_2$ and $\|Q^Tf\|_2$ are $8.38\times10^{-7}$, $4.68\times10^{-16}$ and $2.75\times10^{-16}$, respectively. In this calculation the term $Dr$ accounts for almost all of $Q^Tw$.
+We evaluate these identities on the actual computed vectors. With MGS throughout and $n=32$ in the original order, the medians of $\|Br\|_2$, $\|g\|_2$ and $\|Q^Tf\|_2$ are $8.38\times10^{-7}$, $4.68\times10^{-16}$ and $2.75\times10^{-16}$, respectively. In this calculation the term $Br$ accounts for almost all of $Q^Tw$.
 
-For the ideal bidiagonal factor the last coefficient vector is $-2e_k$. To see how well it explains this term we compare $Q^Tw$ with $-2De_k$. The latter vector has entries $2q_i^Tq_k$ for $i<k$ and $2(\|q_k\|_2^2-1)$ for $i=k$. Over the 1,024 original-order MGS runs at $n=32$ we obtained
+For the ideal bidiagonal factor the last coefficient vector is $-2e_k$. To see how well it explains this term we compare $Q^Tw$ with $-2Be_k$. The latter vector has entries $2q_i^Tq_k$ for $i<k$ and $2(\|q_k\|_2^2-1)$ for $i=k$. Over the 1,024 original-order MGS runs at $n=32$ we obtained
 
 $$
-\max \frac{\|Q^Tw+2De_k\|_2}{\|2De_k\|_2}<2.48\times10^{-8}.
+\max \frac{\|Q^Tw+2Be_k\|_2}{\|2Be_k\|_2}<2.48\times10^{-8}.
 $$
 
-Thus, in this last step the earlier inner products with $q_k$ reappear with a factor close to two. This comparison uses the computed coefficients throughout. The ideal coefficients enter only in the diagnostic $-2De_k$.
+Thus, in this last step the earlier inner products with $q_k$ reappear with a factor close to two. This comparison uses the computed coefficients throughout. The ideal coefficients enter only in the diagnostic $-2Be_k$.
+
+## Propagation from one column to the next
+
+We repeat the calculation at each $j=2,\ldots,32$ on the same 1,024 matrices of size $128\times32$ in the original order. Here $k=j-1$, $Q=Q_k$, $a=a_j$ and $w=w_j$. Replacing $Br$ by $-2Be_k+B(r+2e_k)$ in the preceding identities gives
+
+$$
+Q_k^Tw_j+2Be_k=B(r+2e_k)+g+Q_k^Tf.
+$$
+
+This equality uses the computed MGS coefficients. It does not require $r=-2e_k$. If the right-hand side is small relative to $2Be_k$, then the vector of inner products before normalization is close to $-2Be_k$. To check whether the factor of two persists after normalization we also compare the inner products of $q_j$ and $q_{j-1}$ with their common predecessors. We use
+
+$$
+d_w(j)=\frac{\|Q_k^Tw_j+2Be_k\|_2}{2\|Be_k\|_2},
+\qquad
+d_q(j)=\frac{\|Q_{j-2}^T(q_j-2q_{j-1})\|_2}
+                  {2\|Q_{j-2}^Tq_{j-1}\|_2},\quad j\ge3.
+$$
+
+The last entry of $-2Be_k$ contains the norm error of $q_k$. We exclude that entry in the comparison of inner products after normalization. The denominators of both ratios were nonzero wherever the ratios were defined.
+
+| $j$ | Median $d_w$ | Maximum $d_w$ | Median $d_q$ | Maximum $d_q$ |
+|---:|---:|---:|---:|---:|
+| 8 | 8.41e−3 | 1.17e−1 | 2.16e−3 | 3.00e−2 |
+| 16 | 3.52e−5 | 4.68e−4 | 1.47e−5 | 1.56e−4 |
+| 23 | 2.98e−7 | 4.49e−6 | 1.55e−7 | 1.71e−6 |
+| 24 | 1.53e−7 | 2.82e−6 | 7.59e−8 | 9.76e−7 |
+| 25 | 7.90e−8 | 8.09e−7 | 4.07e−8 | 4.23e−7 |
+| 32 | 4.32e−9 | 2.47e−8 | 1.54e−8 | 8.62e−8 |
+
+At $j=23$, nine matrices had $d_q(j)\ge 10^{-6}$. For $24\le j\le32$ all 9,216 comparisons gave $d_q(j)<10^{-6}$, with maximum $9.76097\times10^{-7}$ at $j=24$. In the same range the maximum of $d_w$ was $2.81521\times10^{-6}$. All the $d_w$ values were below $10^{-6}$ from $j=25$ onwards. The largest $d_w(32)$ was $2.47391\times10^{-8}$. These column ranges summarize the observed data. The agreement is much weaker in the first few columns. A small vector norm ratio need not imply a small relative discrepancy in every component.
 
 ## Effect of reversal
 
@@ -63,6 +93,17 @@ All numerical comparisons here are observations for the specified samples. The a
 
 Run `python -B mechanism.py --out build/mechanism` from the experiment directory. This requires only the four corresponding archives of stored frames and the numerical dependencies. We use each frame for both orders, both choices of the preceding basis, both coefficient calculations, and both forms of subtraction. These 65,536 rows are repeated measurements on 4,096 independent frames.
 
-- `mechanism.csv` gives every measurement. The field `native` marks the original method without any change of coefficients or subtraction. The fields `qtw` and `qtv` are $\|Q^Tw\|_2$ and $\|Q^Tq_n\|_2$. The fields `dr`, `delta`, `qtf` and `h` are the norms of the terms above. The fields `lead` and `remainder` measure $\|2De_k\|_2$ and $\|Q^Tw+2De_k\|_2$ where applicable.
+- `mechanism.csv` gives every measurement. The field `native` marks the original method without any change of coefficients or subtraction. The fields `qtw` and `qtv` are $\|Q^Tw\|_2$ and $\|Q^Tq_n\|_2$. The fields `dr`, `delta`, `qtf` and `h` give the norms of $Br$, $g$, $Q^Tf$ and $h$, respectively. The fields `lead` and `remainder` measure $\|2Be_k\|_2$ and $\|Q^Tw+2Be_k\|_2$ where applicable.
 - `mechanism_summary.csv` gives each distribution separately. `mechanism_pairs.csv` gives the paired ratios of $\|Q^Tq_n\|_2$, win counts and the largest relative remainder in the original order. All quantiles use linear interpolation.
 - Binary64 operations in the two original methods are checked by comparing the bits of $r,w,q_n$ with a fresh factorization. The script tests strict diagonal dominance with positive diagonal on every fixed Gram matrix. The two residual identities are checked using integer products with common powers of two. The Euclidean norms use exact sums of squares followed by a floating-point conversion and square root.
+
+For the comparison at every MGS column, run
+
+```sh
+python -B propagation.py --out build/mechanism
+python -B tests/propagation.py build/mechanism
+```
+
+The file `propagation.csv` gives the two discrepancies, strict threshold comparisons, $|r_{j-1,j}+2|$ and $|r_{jj}-1|$ by matrix and column. Fields for $d_q(2)$ are empty. The file `propagation_summary.csv` gives the medians, maxima, zero-based matrix indices attaining the maxima and counts below each threshold. The columns within each run are dependent.
+
+We use integer products to check the full identity above on the stored binary64 values. We evaluate the ratios using 256-bit Arb arithmetic and check that both ends of each enclosure round to the same binary64 value. The comparisons with $10^{-6}$ and $2.48\times10^{-8}$ use integer inequalities on the squared norms. The independent test uses right-looking MGS, forms the column differences before taking the inner products, and uses Python integers and 320-bit MPFR arithmetic. It checks all the reported discrepancies and the summary table.

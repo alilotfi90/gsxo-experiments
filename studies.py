@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
-from design import (DATA, RESULTS, MAIN_SEEDS, SPECTRA, SHAPES,
+from design import (sweep_inputs, SWEEP_PAIRS, DATA, RESULTS, MAIN_SEEDS, SPECTRA, SHAPES,
                     designs, digest, families, variant)
 from accuracy import errors, parameters
 from orthogonalize import METHODS, factor
@@ -47,29 +47,28 @@ def measure(a, method, scale=None, keep=False):
 
 def sweep(out):
     rows = []
-    with np.load(DATA/"sweep.npz", allow_pickle=False) as z:
-        for key in sorted(z.files):
-            family, sample, index = key.split("_")
-            a = z[key]
-            m, n = a.shape
-            target = float(10.**(1 + int(index)/2))
-            eta, beta, lim = parameters(m, n)
-            sv = np.linalg.svd(a, compute_uv=False)
-            k = float(sv[0]/sv[-1])
-            for method in METHODS:
-                vals, (q, r, w, e, f) = measure(a, method, sv[0], True)
-                item = dict(key=key, family=family, sample=int(sample), index=int(index),
-                            target=target, m=m, n=n, kappa=k, method=method,
-                            **vals, scale=float(sv[0]), eta=eta, beta=beta, threshold=lim,
-                            inside=int(k <= lim), first_residual=float(np.max(abs(f[0]))),
-                            q11=q[0, 0], max_other_first=float(np.max(abs(q[0, 1:]))),
-                            tail=float(np.linalg.norm(e[1:, 1:], 2)), q21=q[1, 0],
-                            z_norm=float(np.linalg.norm(e[0, 1:])),
-                            row2=float(np.linalg.norm(q[1, 1:])))
-                if method == "GSXO" and k <= lim:
-                    assert vals["orth"] <= 2.5*math.sqrt(n)*eta*k
-                    assert vals["rep"] <= math.sqrt(n)*beta
-                rows.append(item)
+    for key, a in sweep_inputs():
+        family, sample, index = key.split("_")
+        m, n = a.shape
+        target = float(10.**(1 + int(index)/2))
+        eta, beta, lim = parameters(m, n)
+        sv = np.linalg.svd(a, compute_uv=False)
+        k = float(sv[0]/sv[-1])
+        for method in METHODS:
+            vals, (q, r, w, e, f) = measure(a, method, sv[0], True)
+            item = dict(key=key, family=family, sample=int(sample), index=int(index),
+                        target=target, m=m, n=n, kappa=k, method=method,
+                        **vals, scale=float(sv[0]), eta=eta, beta=beta, threshold=lim,
+                        inside=int(k <= lim), first_residual=float(np.max(abs(f[0]))),
+                        q11=q[0, 0], max_other_first=float(np.max(abs(q[0, 1:]))),
+                        tail=float(np.linalg.norm(e[1:, 1:], 2)), q21=q[1, 0],
+                        z_norm=float(np.linalg.norm(e[0, 1:])),
+                        row2=float(np.linalg.norm(q[1, 1:])))
+            if method == "GSXO" and k <= lim:
+                assert vals["orth"] <= 2.5*math.sqrt(n)*eta*k
+                assert vals["rep"] <= math.sqrt(n)*beta
+            rows.append(item)
+    rows.sort(key=lambda r: (r["key"], METHODS.index(r["method"])))
     write_csv(out/"sweep.csv", rows)
     return rows
 
@@ -163,8 +162,8 @@ def run(out, workers=4):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     meta = json.loads((DATA/"inputs.json").read_bytes())
-    assert len(meta) == 57 and all(digest(DATA/k) == v["file"] for k, v in meta.items())
-    assert len(sweep(out)) == 324
+    assert len(meta) == 67 and all(digest(DATA/k) == v["file"] for k, v in meta.items())
+    assert len(sweep(out)) == 27*(SWEEP_PAIRS+1)*len(METHODS)
     tasks = [(m, n, i, min(i+32, size)) for m, n, size in families() for i in range(0, size, 32)]
     with ProcessPoolExecutor(max_workers=workers) as pool:
         count = stream_csv(out/"bounds.csv", pool.map(bound_block, sorted(DATA.glob("bounds*.npz"))))

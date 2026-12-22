@@ -61,8 +61,15 @@ def verify(out, quick):
         script("tests/verify.py", "--out", str(out/"checks"))
         script("tests/robustness.py", str(out))
         script("tests/extreme.py", str(out))
+    comparison_checks(out, quick, out/"checks")
     script("tests/claims.py", str(out))
     script("tests/previous.py", str(out))
+
+
+def comparison_checks(data, quick, checks):
+    if not quick:
+        script("tests/propagation.py", str(data))
+        script("tests/sweep_precision.py", str(checks))
 
 
 def prepare(out, workers, fresh):
@@ -72,12 +79,15 @@ def prepare(out, workers, fresh):
         import studies
         import precision
         import mechanism
+        import propagation
         studies.run(out, workers)
         precision.run(out, workers)
         mechanism.run(out)
+        propagation.run(out)
     else:
         for name in ("sweep", "paired", "bounds", "precise_sweep", "precise_bounds",
-                     "precise_paired", "mechanism", "mechanism_summary", "mechanism_pairs"):
+                     "precise_paired", "mechanism", "mechanism_summary", "mechanism_pairs",
+                     "propagation", "propagation_summary"):
             shutil.copyfile(ROOT/"results"/(name+".csv"), out/(name+".csv"))
     summarize.run(out)
     report = (ROOT/"NUMERICAL_REVIEW.md").read_text("utf8")
@@ -128,6 +138,7 @@ def main():
         script("formal/audit.py", "--check-reports")
         script("tests/claims.py", str(ROOT/"results"))
         script("tests/previous.py", str(ROOT/"results"))
+        comparison_checks(ROOT/"results", opt.stage != "verify", out/"checks")
         if opt.stage == "verify":
             script("tests/verify.py", "--out", str(out/"checks"))
             script("tests/robustness.py", str(ROOT/"results"), str(out/"checks"))

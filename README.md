@@ -1,4 +1,4 @@
-# Numerical stability of GSXO orthogonalization
+# Numerical Stability of Gram–Schmidt Orthogonalization with an Inverse Gram Matrix Correction
 
 This repository contains the experiments for Section 4. It includes all input arrays, the algorithms and independent implementations, measurements for each matrix, the figure and table sources, and the Lean 4 programs and local LEAP verification records.
 

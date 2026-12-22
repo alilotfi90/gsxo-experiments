@@ -1,0 +1,136 @@
+{
+  "group": "qr",
+  "target": "Papers.GSXO.V10.gsxo_solves",
+  "status": "PASS",
+  "backend": "local LEAP",
+  "source_sha256": {
+    "Kernel.lean": "5faa5471622f81be457adabeab5989b99b4c00c28cc286015dd842445a47a838",
+    "Solve.lean": "03ee72ff13352cef82930bf13288b06d37d5d3859270acbd589f38f961a5ff33",
+    "Projection.lean": "818096aeead95ac022e6a880488fc0a3cec7072d3b49e7768786d5c236d1c9fd",
+    "Factor.lean": "782823e36c7d9e229e13bab8a3991ae763b2e731e00a294e910c3fbf9b95a61e"
+  },
+  "bundle_sha256": "81a5e07b5be524e8720cf199d53a6c21c71928cc40c5aa8717871c5b73e810b4",
+  "toolchain": "leanprover/lean4:v4.34.0",
+  "axioms": {
+    "Papers.GSXO.V10.acc_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.prod_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.gram_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.cholesky_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.cholesky_pivots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.forward_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.backward_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.solve_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.proj_inner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.modified_column": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.projection_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.exact_column": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.exact_orthogonal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.normal_equations": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.past_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.independent_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.qr_succ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.next_nonzero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.extend_on": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.extend_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.qr_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.gsxo_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.mgs_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.gsxo_solves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "group": "family",
+  "target": "Papers.GSXO.V10.reversed_last",
+  "status": "PASS",
+  "backend": "local LEAP",
+  "source_sha256": {
+    "Kernel.lean": "5faa5471622f81be457adabeab5989b99b4c00c28cc286015dd842445a47a838",
+    "Solve.lean": "03ee72ff13352cef82930bf13288b06d37d5d3859270acbd589f38f961a5ff33",
+    "Projection.lean": "818096aeead95ac022e6a880488fc0a3cec7072d3b49e7768786d5c236d1c9fd",
+    "Factor.lean": "782823e36c7d9e229e13bab8a3991ae763b2e731e00a294e910c3fbf9b95a61e",
+    "Bidiagonal.lean": "a6ee0d5909e6c365b766afe1ad14a1adca2db5d9a14e9e547db60da2fd7b965e",
+    "Reverse.lean": "3ff083b344c5cfb27c645e47e949ac05772ae09b2f5ba888d1a1e0e3d3605ea6"
+  },
+  "bundle_sha256": "b2c9b9e1d1ea8a4cc008ed0cb6563e15a91aaf4573ed02b0179658a2f43b964a",
+  "toolchain": "leanprover/lean4:v4.34.0",
+  "axioms": {
+    "Papers.GSXO.V10.acc_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.prod_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.gram_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.cholesky_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.cholesky_pivots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.forward_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.backward_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.solve_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.proj_inner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.modified_column": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.projection_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.exact_column": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.exact_orthogonal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.normal_equations": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.past_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.independent_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.qr_succ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.next_nonzero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.extend_on": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.extend_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.qr_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.gsxo_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.mgs_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.gsxo_solves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.orth_span": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.on_unit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.later_inner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.bidiag_independent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.bidiag_norm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.bidiag_coeff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.bidiag_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.bidiag_factors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.forward_ratio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.reverse_independent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.squares_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.witness_inner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.witness_orthogonal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.witness_dot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.witness_sq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.perp_old": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.reverse_coeff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.reverse_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.reversed_last": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

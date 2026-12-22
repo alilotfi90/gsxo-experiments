@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.npz binary
+*.pdf binary
+*.csv -text
+*.json -text
+*.txt -text
+*.lean -text
+*.tex -text
+*.md -text
+*.py -text
+*.toml -text

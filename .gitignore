@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.hypothesis/
+.lake/
+build/
+precision_parts/
+*.partial
+.DS_Store

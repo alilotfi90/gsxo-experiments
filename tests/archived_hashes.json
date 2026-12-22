@@ -1,0 +1,127 @@
+{
+  "bounds_0_0_0.npz": {
+    "GSXO": "c81d71f7ea1f298ac5ad61ec5de27836c601a38dc82c5d8b3e12bd3077fa82ec"
+  },
+  "bounds_0_0_1.npz": {
+    "GSXO": "b6037b358e69cef7cda69196640ad83090eb9f2b991585643cc847692bae197d"
+  },
+  "bounds_0_0_2.npz": {
+    "GSXO": "f474682b210d75b44a4b517b6d0a9553a0876e078ed69587fa3316fa21724178"
+  },
+  "bounds_0_0_3.npz": {
+    "GSXO": "8323b851f1dfa1fbef6faf97c276fc0332fe7c4a24517453da9d122e56b570ee"
+  },
+  "bounds_0_0_4.npz": {
+    "GSXO": "930b9abb02aea8a44b387bdf4a2523746f050d3134b72ff2b93bc58d153ccf32"
+  },
+  "bounds_0_1_0.npz": {
+    "GSXO": "eb53ecd396082dec333d118966b209a5f043c17fff061e54d225b9a07720fcf1"
+  },
+  "bounds_0_1_1.npz": {
+    "GSXO": "737e4a3fd39d3b675fb14c40bc48f482ac90ee9f57bbc5419dccd1406450074c"
+  },
+  "bounds_0_1_2.npz": {
+    "GSXO": "4d7f7b68803d60a97193441ca71ba313b2b12a379ea9be1972c3d7cbf9871ac8"
+  },
+  "bounds_0_1_3.npz": {
+    "GSXO": "d8aa04d249bab380b5d472f1a0e5f7d2a6bd58cf7170e9cb0cef0e5f561babbc"
+  },
+  "bounds_0_1_4.npz": {
+    "GSXO": "35adc6ed0243c77038bb62174f52a5bc7389546063369ad619809679940e4721"
+  },
+  "bounds_1_0_0.npz": {
+    "GSXO": "2007f38c4c6e0cf17af79286190ec4814905206d2d04bbedc1138928f70b452d"
+  },
+  "bounds_1_0_1.npz": {
+    "GSXO": "37956cf5799bccdc9ff4ee0ff74797420f7cc0db95d514f7764ffa2aadc1458b"
+  },
+  "bounds_1_0_2.npz": {
+    "GSXO": "65d8e4e419607d12e4adc3e75226c85de72cac16407b1bfa7475b0341b086cf5"
+  },
+  "bounds_1_0_3.npz": {
+    "GSXO": "de2956fe294e8333c3c2fbf3e1c15fa19c4ec358d56e550d9e76849a898cea68"
+  },
+  "bounds_1_0_4.npz": {
+    "GSXO": "8ef98caa90497c31265349fc7596252bff8a9b8d1a4a19a97323655728cb751d"
+  },
+  "bounds_1_1_0.npz": {
+    "GSXO": "8b35356789978f4aa73c7170f6df2ae45357712f679e543b05a9c851c37884d5"
+  },
+  "bounds_1_1_1.npz": {
+    "GSXO": "450bf9669f6da82bbf0ea605e4e640b1da0a9ca80cc86db9780abc43b8d1993b"
+  },
+  "bounds_1_1_2.npz": {
+    "GSXO": "7ec448f3427805593673e8ed21132435ce5ad527d98d02145ec86d8e580ff6a8"
+  },
+  "bounds_1_1_3.npz": {
+    "GSXO": "cb4449334bb0f030fa54810d84ad4d4d4dca4b058f7fbb5d0c63dd5f3c437d5f"
+  },
+  "bounds_1_1_4.npz": {
+    "GSXO": "8bd250e7445f1a5479ff32e0048fa70e168ce59d18c8f8396cc53743a1c0426c"
+  },
+  "bounds_2_0_0.npz": {
+    "GSXO": "9bb7e327245136ae1a765b75b3f820f8eb5226bc21f713f1969ea78c70bafb98"
+  },
+  "bounds_2_0_1.npz": {
+    "GSXO": "1744d53275556dc386dc9748d69caa27f4a4578c4ca1ce7453a5cf80b16ea2fd"
+  },
+  "bounds_2_0_2.npz": {
+    "GSXO": "f82ffe160b82c4e43aa8559c647bdb61643b599a7c85fb56966e384faf73e92a"
+  },
+  "bounds_2_0_3.npz": {
+    "GSXO": "bb244e64e862f442b8bdf963d23f9ae374dbed9def24440e3d93ab32c689ff41"
+  },
+  "bounds_2_0_4.npz": {
+    "GSXO": "76531ebd188624d3765241158138eadc88b2728ccb60313b8fa106f77c5ebe92"
+  },
+  "bounds_2_1_0.npz": {
+    "GSXO": "b013f1975754086cbc62a60fb4b4b3e13b2d5a07c2ce1fcaf010e428600d3278"
+  },
+  "bounds_2_1_1.npz": {
+    "GSXO": "87ab695861d5b2e83433c772bdf5e3a97cc17e07a42d88bc3f2d06fed0c3df74"
+  },
+  "bounds_2_1_2.npz": {
+    "GSXO": "f99a3b5ba9beb21e9e5e169838217fc529bc588c692d2555ad5107a1f858681f"
+  },
+  "bounds_2_1_3.npz": {
+    "GSXO": "725248f207d8dea75e5087a5ca6980450f2a3895907fcfaa58823966adc34ec5"
+  },
+  "bounds_2_1_4.npz": {
+    "GSXO": "1cca765287991c32381b3dd616753594bf21bb30f545b50c30658ae9f9c31360"
+  },
+  "bounds_3_0_0.npz": {
+    "GSXO": "e3dd6d7f95a028a28614f235223942af7de3099cd002ed060918f52b8e46f93a"
+  },
+  "bounds_3_0_1.npz": {
+    "GSXO": "d6c2042d5fc37793fb6e1419002799dfaf7ecfef7a78d6ae5fb1863fcd8e7258"
+  },
+  "bounds_3_0_2.npz": {
+    "GSXO": "41a1fa66dbba7c65ad4b2fb98948f91534bd622a70180b51db6d8c432278bd6f"
+  },
+  "bounds_3_0_3.npz": {
+    "GSXO": "f92546b9d11f77a9aecbc269260e2ab336b325c88d63503f6dcffd5b0daa5c01"
+  },
+  "bounds_3_0_4.npz": {
+    "GSXO": "8595603674af29049464a4420195a90e0092dba2e159f6d7d3ee3cd59781aab1"
+  },
+  "bounds_3_1_0.npz": {
+    "GSXO": "c849659ebbeb1cb73e3acc29a0f6708b3f9588999274e7a4158f60820a675b37"
+  },
+  "bounds_3_1_1.npz": {
+    "GSXO": "becd8c77c8e26b262e5d188cb28ce4d45f5bed1c6a3183a6cc7794d9d2eee14f"
+  },
+  "bounds_3_1_2.npz": {
+    "GSXO": "12cb895021e7dfacd6dc5927cf459a03ff8d97ec65c02b949966059c9e42232e"
+  },
+  "bounds_3_1_3.npz": {
+    "GSXO": "b58944d670fc6a43386d6e0ae2ee489ee6dc3cccfe243ca3af141c2413da5a4c"
+  },
+  "bounds_3_1_4.npz": {
+    "GSXO": "4208a82b56dfa85ffa753dc6791cbeeb21791ba824a4f314b05cb9bff2c46fdd"
+  },
+  "sweep.npz": {
+    "CGS": "ecc926550ca11899bdec8630d9b49c58283f824f62595ca15faab21f467a3145",
+    "GSXO": "68baf0d402403ee80e994c1678576b71a473fab68776de19ecb7e661f571e0e5",
+    "MGS": "36937d97a563d7aaaca24eb02335d6999dc1e64e0c3a6a886bf2b479eb81d886"
+  }
+}

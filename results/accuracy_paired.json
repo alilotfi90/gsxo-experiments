@@ -1,0 +1,12 @@
+{
+  "changed_region": 0,
+  "max_relative_difference": {
+    "G_orth": 1.0436096431476471e-14,
+    "G_rep": 1.7763568394002505e-15,
+    "M_orth": 1.1213252548714081e-14,
+    "M_rep": 1.6653345369377348e-15,
+    "kappa": 0.946748503393823
+  },
+  "min_accuracy_bits": 70,
+  "rows": 58368
+}

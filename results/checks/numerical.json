@@ -1,0 +1,33 @@
+{
+  "archived": {
+    "CGS": 108,
+    "GSXO": 6118,
+    "MGS": 108,
+    "inputs": 6118,
+    "pairs": 6334
+  },
+  "bidiagonal": {
+    "GSXO_qrw_sha256": "876d027b3728fc2b58dfa053a9e14d23fec9f8c416cfd91757bb8b81be3303d1",
+    "MGS_qrw_sha256": "1ab285b0bcd60bb67e7cda46fd39cd1a55cb31baba0ac3076d6d9571e70f4164",
+    "inputs": 58368,
+    "pairs": 116736
+  },
+  "direct_svd": {
+    "digits": 85,
+    "factorizations": 52,
+    "inputs": 26,
+    "max_ulp": 0
+  },
+  "intermediates": {
+    "dot_product_controls": 2,
+    "normalizations": 112,
+    "perturbed_bases": 30,
+    "solves_on_computed_bases": 108
+  },
+  "mpfr": "MPFR 4.2.2",
+  "random": {
+    "examples": 120,
+    "factorizations": 360
+  },
+  "special_factorizations": 45
+}

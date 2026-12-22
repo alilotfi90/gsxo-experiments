@@ -1,0 +1,80 @@
+{
+  "group": "projection",
+  "target": "Papers.GSXO.V10.corrected_remaining",
+  "status": "PASS",
+  "backend": "local LEAP",
+  "source_sha256": {
+    "Kernel.lean": "5faa5471622f81be457adabeab5989b99b4c00c28cc286015dd842445a47a838",
+    "Solve.lean": "03ee72ff13352cef82930bf13288b06d37d5d3859270acbd589f38f961a5ff33",
+    "OnePass.lean": "63c44b60a254188a4fdc19b190657cd848b8c757eeb40d84bbfaaf79d05c2254"
+  },
+  "bundle_sha256": "d1a9fd5b6e28f0a40f9d88a9ec456f8342612763c6dbecf5b8a98c83e2bcae50",
+  "toolchain": "leanprover/lean4:v4.34.0",
+  "axioms": {
+    "Papers.GSXO.V10.acc_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.prod_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.gram_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.cholesky_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.cholesky_pivots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.forward_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.backward_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.solve_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.modified_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.modified_at": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.mgs_coefficient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.mgs_remaining": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.corrected_remaining": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

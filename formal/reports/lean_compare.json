@@ -1,0 +1,14 @@
+{
+  "compared_binary64_entries": 14229,
+  "factorizations": {
+    "CGS": 94,
+    "GSXO": 94,
+    "MGS": 94
+  },
+  "generated_in_lean": 10,
+  "known_factorizations": 12,
+  "output_sha256": "e2ecdd01eb55e2605fe04762273d9817d92344b6e9dd706a09fd58395a64c77d",
+  "seed": 20261222,
+  "status": "PASS",
+  "supplied_to_lean": 84
+}

@@ -1,0 +1,16 @@
+{
+  "changed_region": 0,
+  "max_relative_difference": {
+    "col_ratio": 8.881784197001252e-16,
+    "f_ratio": 6.661338147750939e-16,
+    "kappa": 0.0001497037241487975,
+    "orth": 1.099120794378905e-14,
+    "orth_ratio": 2.7238055352318824e-06,
+    "relaxed": 8.153770196639432e-05,
+    "rep": 1.3322676295501878e-15,
+    "s_ratio": 1.7763568394002505e-15,
+    "threshold": 0.0
+  },
+  "min_accuracy_bits": 122,
+  "rows": 6010
+}

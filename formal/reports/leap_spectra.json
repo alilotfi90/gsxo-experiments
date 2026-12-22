@@ -1,0 +1,78 @@
+{
+  "group": "spectra",
+  "target": "Papers.GSXO.V10.lauchli_target",
+  "status": "PASS",
+  "backend": "local LEAP",
+  "source_sha256": {
+    "Spectra.lean": "29f7155d56dcfa974fb46c08c3f7ba6899baec069dd728d12e542a9527d3b51e"
+  },
+  "bundle_sha256": "9450b9ae2937990291aae92a1f0068a03ff9e5c69cfaeca80d4e86823bb0fe03",
+  "toolchain": "leanprover/lean4:v4.34.0",
+  "axioms": {
+    "Papers.GSXO.V10.gram_symm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.permuted_gram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.singular_permutation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.singular_reversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.left_isometry_gram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.left_isometry_sv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.condition_permutation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.roots_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.spectrum_uv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.random_target": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.lauchli_gram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.lauchli_poly": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Papers.GSXO.V10.lauchli_target": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

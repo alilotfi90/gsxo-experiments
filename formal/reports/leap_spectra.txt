@@ -1,0 +1,56 @@
+[INFORMATION] Line 179 ('#check @Papers.GSXO.V10.gram_symm'): @Papers.GSXO.V10.gram_symm : ∀ {m n : ℕ} (a : Papers.GSXO.V10.Mat m n), (Matrix.transpose a * a).IsHermitian
+[INFORMATION] Line 180 ('#print axioms Papers.GSXO.V10.gram_symm'): 'Papers.GSXO.V10.gram_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 181 ('#check @Papers.GSXO.V10.permuted_gram'): @Papers.GSXO.V10.permuted_gram : ∀ {m n : ℕ} (a : Papers.GSXO.V10.Mat m n) (π : Equiv.Perm (Fin n)),
+  (Matrix.submatrix a id ⇑π).transpose * Matrix.submatrix a id ⇑π =
+    (Matrix.reindex (Equiv.symm π) (Equiv.symm π)) (Matrix.transpose a * a)
+[INFORMATION] Line 182 ('#print axioms Papers.GSXO.V10.permuted_gram'): 'Papers.GSXO.V10.permuted_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 183 ('#check @Papers.GSXO.V10.singular_permutation'): @Papers.GSXO.V10.singular_permutation : ∀ {m n : ℕ} (a : Papers.GSXO.V10.Mat m n) (π : Equiv.Perm (Fin n)),
+  Papers.GSXO.V10.sv (Matrix.submatrix a id ⇑π) = Papers.GSXO.V10.sv a
+[INFORMATION] Line 184 ('#print axioms Papers.GSXO.V10.singular_permutation'): 'Papers.GSXO.V10.singular_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 185 ('#check @Papers.GSXO.V10.singular_reversal'): @Papers.GSXO.V10.singular_reversal : ∀ {m n : ℕ} (a : Papers.GSXO.V10.Mat m n),
+  Papers.GSXO.V10.sv (Matrix.submatrix a id ⇑Fin.revPerm) = Papers.GSXO.V10.sv a
+[INFORMATION] Line 186 ('#print axioms Papers.GSXO.V10.singular_reversal'): 'Papers.GSXO.V10.singular_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 187 ('#check @Papers.GSXO.V10.left_isometry_gram'): @Papers.GSXO.V10.left_isometry_gram : ∀ {m n : ℕ} (u : Papers.GSXO.V10.Mat m n),
+  Matrix.transpose u * u = 1 → ∀ (r : Papers.GSXO.V10.Mat n n), (u * r).transpose * (u * r) = Matrix.transpose r * r
+[INFORMATION] Line 188 ('#print axioms Papers.GSXO.V10.left_isometry_gram'): 'Papers.GSXO.V10.left_isometry_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 189 ('#check @Papers.GSXO.V10.left_isometry_sv'): @Papers.GSXO.V10.left_isometry_sv : ∀ {m n : ℕ} (u : Papers.GSXO.V10.Mat m n),
+  Matrix.transpose u * u = 1 → ∀ (r : Papers.GSXO.V10.Mat n n), Papers.GSXO.V10.sv (u * r) = Papers.GSXO.V10.sv r
+[INFORMATION] Line 190 ('#print axioms Papers.GSXO.V10.left_isometry_sv'): 'Papers.GSXO.V10.left_isometry_sv' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 191 ('#check @Papers.GSXO.V10.condition_permutation'): @Papers.GSXO.V10.condition_permutation : ∀ {m n : ℕ} (a : Papers.GSXO.V10.Mat m n) (π : Equiv.Perm (Fin n)) (K : ℝ),
+  Papers.GSXO.V10.Condition (Matrix.submatrix a id ⇑π) K ↔ Papers.GSXO.V10.Condition a K
+[INFORMATION] Line 192 ('#print axioms Papers.GSXO.V10.condition_permutation'): 'Papers.GSXO.V10.condition_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 193 ('#check @Papers.GSXO.V10.roots_iff'): @Papers.GSXO.V10.roots_iff : ∀ {m n : ℕ} (a : Papers.GSXO.V10.Mat m n) (x : ℝ),
+  Polynomial.eval x (Matrix.transpose a * a).charpoly = 0 ↔ ∃ i, ⋯.eigenvalues i = x
+[INFORMATION] Line 194 ('#print axioms Papers.GSXO.V10.roots_iff'): 'Papers.GSXO.V10.roots_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 195 ('#check @Papers.GSXO.V10.spectrum_uv'): @Papers.GSXO.V10.spectrum_uv : ∀ {m n : ℕ} (u : Papers.GSXO.V10.Mat m n) (v : Papers.GSXO.V10.Mat n n) (d : Fin n → ℝ),
+  Matrix.transpose u * u = 1 →
+    Matrix.transpose v * v = 1 →
+      have a := u * Matrix.diagonal d * Matrix.transpose v;
+      (a.transpose * a).charpoly = ∏ i, (Polynomial.X - Polynomial.C (d i ^ 2))
+[INFORMATION] Line 196 ('#print axioms Papers.GSXO.V10.spectrum_uv'): 'Papers.GSXO.V10.spectrum_uv' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 197 ('#check @Papers.GSXO.V10.random_target'): @Papers.GSXO.V10.random_target : ∀ {m n : ℕ} (u : Papers.GSXO.V10.Mat m n) (v : Papers.GSXO.V10.Mat n n)
+  (d : Fin n → ℝ),
+  Matrix.transpose u * u = 1 →
+    Matrix.transpose v * v = 1 →
+      ∀ {K : ℝ},
+        1 < K →
+          (∀ (i : Fin n), 1 / K ≤ d i ∧ d i ≤ 1) →
+            (∃ i, d i = 1 / K) →
+              (∃ i, d i = 1) → Papers.GSXO.V10.Condition (u * Matrix.diagonal d * Matrix.transpose v) K
+[INFORMATION] Line 198 ('#print axioms Papers.GSXO.V10.random_target'): 'Papers.GSXO.V10.random_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 199 ('#check @Papers.GSXO.V10.lauchli_gram'): @Papers.GSXO.V10.lauchli_gram : ∀ {μ : ℝ},
+  0 < μ →
+    ∀ (n : ℕ),
+      Matrix.transpose (Papers.GSXO.V10.lauchli n μ) * Papers.GSXO.V10.lauchli n μ =
+        (Matrix.vecMulVec (fun x => 1) fun x => 1 / (↑n + μ ^ 2)) - (Matrix.scalar (Fin n)) (-(μ ^ 2 / (↑n + μ ^ 2)))
+[INFORMATION] Line 200 ('#print axioms Papers.GSXO.V10.lauchli_gram'): 'Papers.GSXO.V10.lauchli_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 201 ('#check @Papers.GSXO.V10.lauchli_poly'): @Papers.GSXO.V10.lauchli_poly : ∀ {μ : ℝ},
+  0 < μ →
+    ∀ (n : ℕ),
+      (Matrix.transpose (Papers.GSXO.V10.lauchli (n + 1) μ) * Papers.GSXO.V10.lauchli (n + 1) μ).charpoly =
+        (Polynomial.X - Polynomial.C (μ ^ 2 / (↑n + 1 + μ ^ 2))) ^ n * (Polynomial.X - Polynomial.C 1)
+[INFORMATION] Line 202 ('#print axioms Papers.GSXO.V10.lauchli_poly'): 'Papers.GSXO.V10.lauchli_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 203 ('#check @Papers.GSXO.V10.lauchli_target'): Papers.GSXO.V10.lauchli_target : ∀ (n : ℕ),
+  1 ≤ n → ∀ {K : ℝ}, 1 < K → Papers.GSXO.V10.Condition (Papers.GSXO.V10.lauchli (n + 1) √((↑n + 1) / (K ^ 2 - 1))) K
+[INFORMATION] Line 204 ('#print axioms Papers.GSXO.V10.lauchli_target'): 'Papers.GSXO.V10.lauchli_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+[INFORMATION] Line 205 ('#print axioms Papers.GSXO.V10.lauchli_target'): 'Papers.GSXO.V10.lauchli_target' depends on axioms: [propext, Classical.choice, Quot.sound]

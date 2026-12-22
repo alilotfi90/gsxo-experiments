@@ -113,7 +113,9 @@ def values(data):
     wins = [sum(float(by_case[f"geometric_{i}_{t:02d}", "GSXO"]["orth"]) <
                 float(by_case[f"geometric_{i}_{t:02d}", "MGS"]["orth"])
                 for i in range(200)) for t in range(27)]
-    assert (min(wins), max(wins)) == (165, 192)
+    assert (min(wins), max(wins), sum(wins)) == (165, 192, 5000)
+    assert sum(float(m["rep"]) < float(g["rep"])
+               for g, m in zip(random["GSXO"], random["MGS"], strict=True)) == 26
     for m, loss in zip(("GSXO", "MGS", "CGS"), (1.55e-9, 5.07e-9, .613)):
         match(float(random[m][14]["orth"]), loss)
     assert max(float(r["rep"]) for r in s if r["key"].startswith("geometric")) < 1.98e-16
@@ -154,6 +156,7 @@ def paired(data):
     with (data/"precise_paired.csv").open(encoding="utf8") as f:
         rows = [r for r in csv.DictReader(f) if r["group"] == "primary"]
     assert len(rows) == 16384
+    assert all(float(r["kappa"]) <= float(r["threshold"]) for r in rows)
     for r in target:
         group = [v for v in rows if r["n"] == v["n"] and r["order"] == v["order"]]
         assert len(group) == len(set(v["sample"] for v in group)) == 1024
@@ -164,6 +167,8 @@ def paired(data):
         if int(r["n"]) != 32:
             continue
         rev = r["order"] == "reverse"
+        match(median(float(v["G_orth"]) for v in group), 7.27e-7 if rev else 2.56e-15)
+        match(median(float(v["M_orth"]) for v in group), 1.03e-6 if rev else 9.67e-7)
         loss = [float(v["M_orth"])/float(v["G_orth"]) for v in group]
         rep = [float(v["M_rep"])/float(v["G_rep"]) for v in group]
         match(median(loss), 1.21 if rev else 3.67e8)

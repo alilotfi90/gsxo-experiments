@@ -2,7 +2,9 @@
 
 This repository contains the experiments for Section 4. It includes all input arrays, the algorithms and independent implementations, measurements for each matrix, the figure and table sources, and the Lean 4 programs and local LEAP verification records.
 
-Read [the numerical report](NUMERICAL_REVIEW.md) for the comparisons, [the MGS column comparisons](MECHANISM.md) for the effect of the projection coefficients and [the verification report](VERIFICATION_STATUS.md) for the scope of each check. [The dependency graph](NUMERICAL_DAG.md) relates the experiments to the paper.
+Read [the numerical report](NUMERICAL_REVIEW.md) for the comparisons, [the MGS column comparisons](MECHANISM.md) for the effect of the projection coefficients and [the verification report](VERIFICATION_STATUS.md) for the scope of each check. The dependency graphs show [how the definitions and proofs fit together](MANUSCRIPT_DAG.md) and [which results each experiment uses](NUMERICAL_DAG.md).
+
+[Download the five dependency diagrams as a PDF](Dependencies.pdf).
 
 ## Reproduce the figures and table
 
@@ -31,6 +33,7 @@ Allow several hours for the full calculation. The most expensive part is resolvi
 
 | Command | Purpose |
 |---|---|
+| `python tests/dependencies.py` | Check the five graphs for cycles, missing nodes and required dependencies. |
 | `python run.py check` | File checksums, local proof record hashes, printed values, randomized and special cases. No TeX or Lean required. |
 | `python run.py verify` | Recompute numerical tests, including bit comparisons of all factorizations, MPFR checks, direct high-precision singular values and pairing checks. |
 | `python run.py regenerate` | Regenerate the base arrays and auxiliary controls from their seeds and check exact equality. This is a library reproducibility test. |

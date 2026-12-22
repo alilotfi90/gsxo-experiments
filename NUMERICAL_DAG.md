@@ -1,67 +1,74 @@
-# Section 4 · Dependencies
+# Numerical experiments and their dependencies
 
-An arrow points from a prerequisite to a calculation or an interpretation. A comparison of observed errors with an upper bound cannot justify the bound.
+The [proofs](MANUSCRIPT_DAG.md) give bounds for GSXO. The experiments compare the errors on the stored matrices. An arrow points from an input or result to the calculation that uses it.
+
+## 4. Comparing the methods and testing the bounds
 
 ```mermaid
 flowchart TD
-  model["Algorithm 1 and arithmetic model"] --> runs["GSXO and single-pass CGS and MGS"]
-  checks["Independent implementations and arithmetic checks"] --> runs
-  runs --> errors["Errors in orthogonality and representativity"]
-  constants["Equations for eta and beta"] --> region["Condition (6) and kappa star"]
-  stored["Stored input matrices"] --> kappas["Measured singular values"]
-  stored --> runs
-  kappas --> region
-  region --> bounds["Applicable bounds in Theorems 2.1 and 2.2"]
-  sweeps["Random and Läuchli matrices with prescribed spectra"] --> stored
-  sweeps --> compare["4.1 · Error versus condition number"]
-  errors --> compare
-  bounds --> compare
-  compare --> rows["First two rows of the computed factors"]
-  rows --> decay["Explanation of the decreasing Läuchli branch"]
-  family["A = U R with upper bidiagonal R"] --> stored
-  family --> exact["Exact QR and last vector in both orders"]
-  family --> paired["Identical entries in opposite column orders"]
-  paired --> stored
-  paired --> dist["4.2 · Paired errors and quantiles"]
-  errors --> dist
-  dist --> order["Observed advantage and dependence on ordering"]
-  local["Normal equations and local projection bounds"] --> mech["Compare computed coefficients and norms of w"]
-  exact --> mech
-  runs --> mech
-  gs["One-pass MGS coefficient recurrence"] --> mech
-  gs --> identity["Exact decomposition for the stored MGS coefficients"]
-  exact --> identity
-  identity --> inner["Compare inner products before and after normalization"]
-  runs --> inner
-  inner --> mech
-  fixed["Same preceding columns and subtraction order"] --> mech
-  mech --> order
-  variants["Other rho, sizes, seeds, scalings, permutations and perturbations"] --> limits["Sensitivity and limits of the comparison"]
-  variants --> stored
-  errors --> limits
-  order --> limits
-  design["Two spectra, four sizes and five targets"] --> stored
-  design --> ratios["4.3 · Ratios for inputs satisfying (6)"]
-  errors --> ratios
-  bounds --> ratios
-  stored --> prefix["Condition numbers of the first j columns"]
-  prefix --> ratios
-  ratios --> slack["Observed size of the gap to the bounds"]
-  design --> outside["Errors and completion beyond (6)"]
-  region --> outside
-  errors --> outside
+  Sweep["4.1 · Random and Läuchli"] --> Stored["Stored matrices"]
+  Design["4.3 · Two spectra, four sizes"] --> Stored
+  Stored --> QR["Factorizations"]
+  Model["Algorithm 1, CGS and MGS"] --> QR
+  Stored --> Measured["Measured κ(A)"]
+  Measured --> Region["Condition (6)"]
+  Scale["η and β from (4)–(5)"] -->|η| Region
+  QR --> Rows["Läuchli factors"]
+  Rows --> Decay["Decreasing branch"]
+  QR --> Loss["Computed errors"]
+  Stored --> Loss
+  Stored --> Prefix["Leading κ(Aⱼ)"]
+  Prefix --> Bounds["(7), (9), (10)"]
+  Scale --> Bounds
+  Region --> Inside["Inside (6)"]
+  Loss --> Outside["Errors outside (6)"]
+  Region --> Outside
+  Region --> Figure["Figure 1"]
+  Loss --> Figure
+  Bounds --> Figure
+  Bounds --> Divide["Error / bound"]
+  Inside --> Divide
+  Loss --> Divide
+  Divide --> Table["Table 1 · Maxima"]
 ```
 
-| Where | Question and inputs | Theoretical reference in the source | Evidence and limits |
-|---|---|---|---|
-| Opening | What is compared and how are errors measured? | alg:GSXO-1, eq:arithmetic, eq:column-error-definition | Define the two errors once and give the code location. Comparisons use the stored input, including its rounding. |
-| 4.1 | What changes with the condition number? | eq:parameters, eq:beta, eq:smallness, eq:orth-bound, eq:repr-bound | A four-panel figure contrasts the methods. A matrix with prescribed singular values need not have exactly that spectrum after rounding. Reuse each of 200 independent pairs of factors across the 27 targets. Summarize each target by medians and the 10th and 90th percentiles. |
-| 4.1 | Why does GSXO loss decrease on this Läuchli example? | The given matrix and the computed first row of Q | Inspect all eleven large targets. A row identity and a small trailing block explain this branch only. |
-| 4.2 | Does column order matter at fixed singular values? | eq:gsxo-projector-intro, eq:local-model, eq:unnormalized, eq:cross-q | First define the bidiagonal factor, then the two orders. Pair each matrix with its reversal. Separate exact vector norms from measured ones. Contrast medians, quantiles, fractions of wins and representativity. |
-| 4.2 | Do earlier inner products reappear in the next column? | Single-pass MGS equations on a fixed basis and the computed coefficient identity | Compare all 31 updates of each 32-column input before normalization. For columns 3 through 32 compare the two vectors of inner products with their common predecessors. The observed range of agreement depends on the data. |
-| Supplement | What limits the effect? | Same identities, with the additional analysis kept separate | Change one feature at a time where possible. Variants sharing a frame are paired interventions, not new independent draws. |
-| 4.3 | How conservative are the bounds? | eq:smallness, eq:orth-bound, eq:prefix-conditioning, eq:column-bound, eq:repr-bound | Divide before maximizing, over columns when relevant. Report counts inside and errors outside separately. Keep the original full-matrix denominator as a cross-check. |
+**Section 4.1.** For each of 27 targets we use 200 random matrices and one Läuchli matrix. The same 200 pairs of orthonormal factors are used across targets. The median loss of orthogonality is smaller for GSXO than MGS at all 27 targets. MGS has the smaller median relative residual at 26. The first-row explanation uses the computed factors at the eleven largest Läuchli targets.
 
-## Editorial decisions
+**Section 4.3.** The threshold $\kappa_*=(10\sqrt n\,\eta)^{-1}$ comes from (6). Of 6,010 matrices, 4,808 satisfy (6). For orthogonality we divide by $(5/2)\sqrt j\,\eta\kappa(A_j)$ before maximizing over $j$ and the matrices in a row. Table 1 uses the full $n$ in $\eta,\beta$. The 1,202 remaining matrices are reported separately.
 
-Give the implementation convention once. Omit the unused alternative CGS normalization. Introduce the threshold when first needed. Keep the two constructions for varying the condition number in one comparison. Use the same error definitions for the bidiagonal example. Keep sensitivity tables, input generation details, seeds and checksums with the code. Place the larger size alongside the other tests of the bounds. Avoid repeating the table in the text. Leave the statements and proofs of the theorems unchanged.
+[Inputs and seeds](README.md) · [Measurements](NUMERICAL_REVIEW.md) · [Numerical and formal checks](VERIFICATION_STATUS.md)
+
+## 5. Column order and the upper bidiagonal factor
+
+```mermaid
+flowchart TD
+  Family["A = UR₀, ρ = 2"] --> Pair["Original and reverse orders"]
+  Pair --> Exact["Exact w in both orders"]
+  Pair --> Spectrum["Same singular values"]
+  Pair --> Runs["GSXO and MGS"]
+  Runs --> Ratios["Paired errors"]
+  Ratios --> Fig["Figure 2"]
+  Spectrum --> Fig
+  Runs --> Normal["Measured w and q"]
+  Exact --> Normal
+  Normal --> Rev["Last normalization"]
+  MGS["MGS recurrence"] --> Id["Decompose Qₖᵀwⱼ"]
+  Exact --> Id
+  Id --> Compare["Inner products"]
+  Runs --> Compare
+  Runs --> Fixed["Fixed MGS basis"]
+  Solve["Normal equations"] --> Fixed
+  Fixed --> Diff["Vary coefficients"]
+  Ratios --> Obs["Effect of column order"]
+  Diff --> Obs
+  Rev --> Obs
+  Compare --> Obs
+```
+
+**Exact arithmetic.** In the original order $w_j=u_j$. After reversal the last vector has norm $(\sum_{i=0}^{n-1}\rho^{2i})^{-1/2}$. The parameter $\rho$ here specifies the superdiagonal. Lemma 3.2 uses the same letter locally for a computed norm.
+
+**Computed quantities.** With $G=Q_k^TQ_k$, $G_L$ strictly lower triangular and $B=I+G_L-G$, we have $-\rho Be_k=\rho(G-I)e_k$. The last entry is $\rho(\|q_k\|_2^2-1)$. The comparison after normalization uses only the $j-2$ common predecessors. The observed factor of two for columns 24 through 32 concerns the original order at $n=32$.
+
+**Paired comparisons.** All 8,192 primary matrices satisfy (6) in both orders. The 128 additional matrices with $n=64$ lie outside (6). At $n=32$, reversal raises the median loss for GSXO close to that of MGS. The MGS median stays near $10^{-6}$. The [fixed-basis experiment](MECHANISM.md) separates the choice of coefficients from the order of subtraction.
+
+The [additional experiments](NUMERICAL_REVIEW.md) vary the dimensions, $\rho$, perturbations, permutations and scalings. Variants derived from one frame share that frame.

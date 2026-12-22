@@ -121,6 +121,7 @@ def main():
     out = dest/"results"
     out.mkdir(parents=True, exist_ok=True)
     checksum()
+    script("tests/dependencies.py")
     if opt.stage in ("lean", "leap"):
         command("lake", "build", cwd=ROOT/"formal")
         script("tests/lean_compare.py", "--out", str(dest/"lean_compare.json"))
